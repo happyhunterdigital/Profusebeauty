@@ -1,27 +1,23 @@
 // File: src/components/Hero.tsx
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, Award, Check, Crown, Gift, Sparkles, Truck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, Check, Crown, Gift, MessageCircle, Sparkles, Truck } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { CHRISTMAS_DELIVERY_FEE, CHRISTMAS_HERO, cld, rand } from '../data/christmas';
+import { CHRISTMAS_DELIVERY_FEE, CHRISTMAS_HERO, cld, rand, whatsappLink } from '../data/christmas';
 
 interface HeroProps {
   isDarkMode?: boolean;
   onVTOOpen?: () => void;
   /**
    * "christmas" renders the December campaign hero instead of the evergreen
-   * slider. It uses a real <picture> element so phones fetch the 9:16 vertical
-   * art and desktop fetches the 16:9 banner: no wasted bytes, no text sitting
-   * on top of the bottles.
+   * slider. The art is full-bleed edge to edge through a real <picture>:
+   * phones fetch the 9:16 vertical image, tablets and desktop fetch the 16:9
+   * banner. Copy sits below the art on small screens and in its dark left
+   * negative space on laptop and larger screens.
    */
   variant?: 'default' | 'christmas';
   onShopCombos?: () => void;
 }
 
-const CHRISTMAS_HERO_THUMBS = [
-  'https://res.cloudinary.com/dafc66cma/image/upload/v1797348510/Profuse_Beauty__HD_Liquid_Foundation__and_makeup_remover_Plus_Free_Brush_kp3rbf.jpg',
-  'https://res.cloudinary.com/dafc66cma/image/upload/v1797345990/EyeShadowpalletandPigment_highlight_on_marble_pededal_fhs6rq.jpg',
-  'https://res.cloudinary.com/dafc66cma/image/upload/v1797345990/Profuse_Beauty_Two_HD_Liquid_foundation_bottles_on_pedestal__y1czky.jpg',
-];
 
 const heroImages = [
   "https://res.cloudinary.com/dafc66cma/image/upload/v1783187645/Hero_Image_of_Profuse_Beauty1_xmuquq.jpg",
@@ -58,21 +54,48 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
       <section
         id="hero"
         aria-label="Profuse Beauty Christmas gift edit"
-        className="relative isolate overflow-hidden bg-[#08080A]"
+        className="relative isolate w-full overflow-hidden bg-[#08080A] lg:min-h-[700px] xl:min-h-[760px]"
       >
-        {/* Warm golden bokeh: pure CSS, no extra requests */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-28 right-[-12%] h-80 w-80 rounded-full bg-[#D4AF37]/20 blur-[120px]" />
-          <div className="absolute bottom-[-6rem] left-[-10%] h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-[110px]" />
-          <div className="absolute left-[18%] top-[22%] h-2 w-2 rounded-full bg-[#F3E5AB]/70 shadow-[0_0_18px_6px_rgba(243,229,171,0.35)]" />
-          <div className="absolute right-[28%] top-[12%] h-1.5 w-1.5 rounded-full bg-[#D4AF37]/80 shadow-[0_0_14px_5px_rgba(212,175,55,0.3)]" />
-          <div className="absolute bottom-[28%] left-[8%] h-1.5 w-1.5 rounded-full bg-[#F3E5AB]/60 shadow-[0_0_16px_6px_rgba(243,229,171,0.25)]" />
+        {/* Full-bleed art direction: phones get the vertical 9:16 hero, tablets
+            and desktop get the wide 16:9 banner. The image spans edge to edge;
+            on laptop and larger screens the copy sits in its dark left space. */}
+        <div className="relative aspect-[9/16] max-h-[720px] min-h-[480px] w-full sm:aspect-[4/3] sm:max-h-[560px] md:aspect-[16/9] md:max-h-none md:min-h-0 lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:max-h-none">
+          <picture className="block h-full w-full">
+            <source
+              media="(min-width: 768px)"
+              srcSet={`${cld(CHRISTMAS_HERO.desktop, 'q_auto,f_auto,w_768')} 768w, ${cld(
+                CHRISTMAS_HERO.desktop,
+                'q_auto,f_auto,w_1280',
+              )} 1280w, ${cld(CHRISTMAS_HERO.desktop, 'q_auto,f_auto,w_1920')} 1920w`}
+              sizes="100vw"
+            />
+            <img
+              src={cld(CHRISTMAS_HERO.mobile, 'q_auto,f_auto,w_720')}
+              srcSet={`${cld(CHRISTMAS_HERO.mobile, 'q_auto,f_auto,w_480')} 480w, ${cld(
+                CHRISTMAS_HERO.mobile,
+                'q_auto,f_auto,w_720',
+              )} 720w`}
+              sizes="100vw"
+              alt="Profuse Beauty Christmas gift edit: HD Liquid Foundation, eyeshadow palette, highlighter and brush on a black and gold stage"
+              width={720}
+              height={1280}
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-cover object-[center_45%] sm:object-[center_55%] md:object-center lg:object-[72%_58%]"
+            />
+          </picture>
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08080A] to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden bg-gradient-to-r from-[#08080A]/85 via-[#08080A]/40 to-transparent lg:block"
+          />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 pb-12 pt-9 sm:px-8 md:gap-12 md:pb-16 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:gap-14 lg:px-12 lg:pb-24 lg:pt-20">
-          {/* Copy first on mobile so the headline and CTA stay above the fold;
-              the vertical 9:16 art follows underneath instead of sitting under text. */}
-          <div className="text-center lg:text-left">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-12 pt-8 sm:px-8 md:pt-10 lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-12 lg:pb-0 lg:pt-0">
+          <div className="mx-auto w-full max-w-xl text-center lg:mx-0 lg:text-left lg:max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -123,10 +146,15 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
               <a
-                href="#shades"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/35 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3E5AB] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 sm:w-auto"
+                href={whatsappLink(
+                  "Hi Profuse Beauty! I'm shopping the Christmas combos and I'd love a shade match. Could you advise me?",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#08080A]/40 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3E5AB] backdrop-blur-sm transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 sm:w-auto"
               >
-                Find my shade
+                <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                Ask a shade advisor
               </a>
             </motion.div>
 
@@ -134,96 +162,12 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
               <span className="inline-flex items-center gap-1.5">
                 <Truck className="h-3.5 w-3.5 text-[#D4AF37]" /> Nationwide delivery {rand(CHRISTMAS_DELIVERY_FEE)}
               </span>
-              <span className="inline-flex items-center gap-1.5">
+              <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <Gift className="h-3.5 w-3.5 text-[#D4AF37]" /> Gift-ready packaging
               </span>
-              <span className="inline-flex items-center gap-1.5">
+              <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <Check className="h-3.5 w-3.5 text-[#D4AF37]" /> Secure Payfast checkout
               </span>
-            </div>
-          </div>
-
-          {/* Product stage: <picture> art direction lives here */}
-          <div>
-            <div className="relative mx-auto w-full max-w-[440px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-none">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[2.4rem] bg-gradient-to-br from-[#D4AF37]/30 via-transparent to-[#D4AF37]/10 blur-2xl"
-              />
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, ease: 'easeOut' }}
-                className="relative overflow-hidden rounded-[1.9rem] border border-[#D4AF37]/40 bg-[#121215] shadow-[0_35px_90px_-35px_rgba(0,0,0,0.95)]"
-              >
-                <div className="aspect-[9/16] w-full md:aspect-[16/9]">
-                  <picture>
-                    {/* Desktop: wide 16:9 campaign banner */}
-                    <source
-                      media="(min-width: 768px)"
-                      srcSet={`${cld(CHRISTMAS_HERO.desktop, 'q_auto,f_auto,w_768')} 768w, ${cld(
-                        CHRISTMAS_HERO.desktop,
-                        'q_auto,f_auto,w_1280',
-                      )} 1280w`}
-                      sizes="(min-width: 1280px) 620px, (min-width: 768px) 52vw"
-                    />
-                    {/* Phones: purpose-built 9:16 vertical hero */}
-                    <img
-                      src={cld(CHRISTMAS_HERO.mobile, 'q_auto,f_auto,w_720')}
-                      srcSet={`${cld(CHRISTMAS_HERO.mobile, 'q_auto,f_auto,w_480')} 480w, ${cld(
-                        CHRISTMAS_HERO.mobile,
-                        'q_auto,f_auto,w_720',
-                      )} 720w`}
-                      sizes="(min-width: 768px) 52vw, 92vw"
-                      alt="Profuse Beauty Christmas gift edit: HD Liquid Foundation, eyeshadow palette, highlighter and brush on a black and gold stage"
-                      width={720}
-                      height={1280}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </picture>
-                </div>
-
-                <div className="absolute left-4 top-4 rounded-full border border-[#D4AF37]/40 bg-[#08080A]/75 px-3 py-1.5 backdrop-blur-md">
-                  <span className="font-inter text-[9px] font-bold uppercase tracking-[0.2em] text-[#F3E5AB]">
-                    Limited Christmas Edit
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 border-t border-[#D4AF37]/20 bg-[#0B0B0D] px-4 py-3 sm:px-5">
-                  <div className="text-left">
-                    <p className="font-inter text-[9px] uppercase tracking-[0.24em] text-[#D4AF37]/75">
-                      The gift edit
-                    </p>
-                    <p className="font-serif text-sm text-[#F3E5AB] sm:text-base">
-                      3 combos · from R550
-                    </p>
-                  </div>
-                  <div className="flex -space-x-2.5">
-                    {CHRISTMAS_HERO_THUMBS.map((src, idx) => (
-                      <img
-                        key={idx}
-                        src={cld(src, 'q_auto,f_auto,w_120')}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-9 w-9 rounded-full border border-[#D4AF37]/50 object-cover"
-                      />
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-
-              <div className="absolute -right-1 -top-3 rotate-6 rounded-full bg-gradient-to-br from-[#F3E5AB] to-[#D4AF37] px-3.5 py-3 text-center shadow-[0_10px_30px_-10px_rgba(212,175,55,0.9)] sm:-right-3 sm:px-4">
-                <span className="block font-serif text-lg font-bold leading-none text-[#08080A]">
-                  R150
-                </span>
-                <span className="mt-0.5 block font-inter text-[7px] font-black uppercase tracking-[0.14em] text-[#08080A]/70">
-                  max save
-                </span>
-              </div>
             </div>
           </div>
         </div>

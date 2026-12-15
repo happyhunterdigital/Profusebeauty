@@ -26,6 +26,8 @@ import {
   CHRISTMAS_BAG_STORAGE_KEY,
   CHRISTMAS_COMBOS,
   CHRISTMAS_DELIVERY_FEE,
+  CHRISTMAS_PATH,
+  CHRISTMAS_SOCIAL_IMAGE,
   ChristmasBagLine,
   ChristmasCombo,
   STORE_EMAIL,
@@ -127,29 +129,67 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
     }
   }, [bag]);
 
-  // Campaign SEO + scroll to top on arrival, restoring the store title on exit.
+  // Campaign SEO + social share tags + scroll to top on arrival, restoring the
+  // store title and meta on exit. The static defaults live in index.html so
+  // crawlers that do not run JavaScript still get the hero share image.
   useEffect(() => {
     window.scrollTo(0, 0);
     const previousTitle = document.title;
     const descriptionTag = document.querySelector('meta[name="description"]');
     const previousDescription = descriptionTag?.getAttribute('content') ?? null;
 
-    document.title = 'Profuse Beauty Christmas Combos 2026 | Black & Gold Gift Edit';
+    const title = 'Profuse Beauty Christmas Combos 2026 | Black & Gold Gift Edit';
+    const description = `Shop Profuse Beauty Christmas combos: HD Liquid Foundation, waterproof makeup remover, eyeshadow palette and highlighter from R550. Nationwide delivery ${rand(CHRISTMAS_DELIVERY_FEE)} across South Africa.`;
+    const pageUrl = `${window.location.origin}${CHRISTMAS_PATH}`;
+
+    document.title = title;
     let tag = descriptionTag;
     if (!tag) {
       tag = document.createElement('meta');
       tag.setAttribute('name', 'description');
       document.head.appendChild(tag);
     }
-    tag.setAttribute(
-      'content',
-      `Shop Profuse Beauty Christmas combos: HD Liquid Foundation, waterproof makeup remover, eyeshadow palette and highlighter from R550. Nationwide delivery ${rand(CHRISTMAS_DELIVERY_FEE)} across South Africa.`,
-    );
+    tag.setAttribute('content', description);
+
+    const socialTags: { attribute: 'property' | 'name'; key: string; content: string }[] = [
+      { attribute: 'property', key: 'og:type', content: 'website' },
+      { attribute: 'property', key: 'og:site_name', content: 'Profuse Beauty' },
+      { attribute: 'property', key: 'og:title', content: title },
+      { attribute: 'property', key: 'og:description', content: description },
+      { attribute: 'property', key: 'og:url', content: pageUrl },
+      { attribute: 'property', key: 'og:image', content: CHRISTMAS_SOCIAL_IMAGE },
+      {
+        attribute: 'property',
+        key: 'og:image:alt',
+        content: 'Profuse Beauty Christmas gift edit in black and gold',
+      },
+      { attribute: 'name', key: 'twitter:card', content: 'summary_large_image' },
+      { attribute: 'name', key: 'twitter:title', content: title },
+      { attribute: 'name', key: 'twitter:description', content: description },
+      { attribute: 'name', key: 'twitter:image', content: CHRISTMAS_SOCIAL_IMAGE },
+    ];
+
+    const previousSocialTags = socialTags.map(({ attribute, key, content }) => {
+      let el = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      const previousContent = el?.getAttribute('content') ?? null;
+      const created = !el;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attribute, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+      return { el, previousContent, created };
+    });
 
     return () => {
       document.title = previousTitle;
       if (previousDescription !== null) tag?.setAttribute('content', previousDescription);
       else tag?.remove();
+      previousSocialTags.forEach(({ el, previousContent, created }) => {
+        if (created) el?.remove();
+        else if (previousContent !== null) el?.setAttribute('content', previousContent);
+      });
     };
   }, []);
 
@@ -248,7 +288,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
           <nav className="hidden items-center gap-7 lg:flex">
             {[
               ['Combos', '#combos'],
-              ['Shade Guide', '#shades'],
+              ['Shade Advisor', '#shades'],
               ['Gifting', '#gifting'],
               ['FAQ', '#faq'],
             ].map(([label, href]) => (

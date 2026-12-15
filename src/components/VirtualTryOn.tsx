@@ -11,7 +11,7 @@ const INNER_LIPS = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 
 const FACE_OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109];
 
 // Under-eye / cheek / jaw anchor points. These give a stylized, camera-ready preview
-// placement for Concealer & Contour — not a pixel-exact segmentation mask. Refine
+// placement for Concealer & Contour: not a pixel-exact segmentation mask. Refine
 // further if an exact brand-supplied face map becomes available.
 const EYE_LOWER_L = 145;
 const EYE_LOWER_R = 374;
@@ -188,20 +188,35 @@ export default function VirtualTryOn({ mode, color, intensity }: VirtualTryOnPro
     let cancelled = false;
 
     const startCamera = async () => {
+      // getUserMedia can hang indefinitely when the browser shows no prompt (some
+      // in-app browsers, denied-by-policy devices). Time out into a clear error
+      // instead of leaving the shopper on an endless "Requesting camera access".
+      let timedOut = false;
+      const timeoutId = window.setTimeout(() => {
+        timedOut = true;
+        if (!cancelled) {
+          setError(
+            'Camera access is taking too long. Please allow camera access for this site and try again, or ask a shade advisor on WhatsApp.',
+          );
+          setIsLoading(false);
+        }
+      }, 10000);
       try {
         stream = await navigator.mediaDevices.getUserMedia({
           video: { width: 1280, height: 720, facingMode: 'user' }
         });
-        if (cancelled) { stream.getTracks().forEach(t => t.stop()); return; }
+        window.clearTimeout(timeoutId);
+        if (cancelled || timedOut) { stream.getTracks().forEach(t => t.stop()); return; }
         const video = videoRef.current;
         if (!video) return;
         video.srcObject = stream;
         await video.play();
         if (!cancelled) setCameraReady(true);
       } catch (err) {
+        window.clearTimeout(timeoutId);
         console.warn('Try-On Live: camera access denied or unavailable.', err);
         if (!cancelled) {
-          setError('Camera access is blocked. Please allow camera permissions for this site and try again.');
+          setError('Camera access is blocked. Please allow camera permissions for this site and try again, or ask a shade advisor on WhatsApp.');
           setIsLoading(false);
         }
       }
@@ -237,7 +252,7 @@ export default function VirtualTryOn({ mode, color, intensity }: VirtualTryOnPro
         setAiReady(true);
       } catch (err) {
         window.clearTimeout(timeoutId);
-        // Camera still works without this — we degrade to a plain live mirror.
+        // Camera still works without this: we degrade to a plain live mirror.
         // Common cause: Content-Security-Policy blocking storage.googleapis.com
         // (model file) or cdn.jsdelivr.net (WASM runtime) in connect-src/worker-src,
         // or missing 'wasm-unsafe-eval' in script-src. Check the browser console.
@@ -259,7 +274,7 @@ export default function VirtualTryOn({ mode, color, intensity }: VirtualTryOnPro
     };
   }, []);
 
-  // Render loop — starts as soon as the camera is ready, independent of AI readiness.
+  // Render loop: starts as soon as the camera is ready, independent of AI readiness.
   useEffect(() => {
     if (!cameraReady) return;
     let rafId: number;
@@ -285,7 +300,7 @@ export default function VirtualTryOn({ mode, color, intensity }: VirtualTryOnPro
             }
           } catch (err) {
             // This is the critical fix: a single bad frame (most commonly a GPU-delegate
-            // runtime failure — the delegate initializes fine but chokes on first real
+            // runtime failure: the delegate initializes fine but chokes on first real
             // inference) must never kill the whole render loop. Previously it did, which
             // froze the canvas on a plain, untinted frame with no visible error.
             console.error('Try-On Live: detectForVideo failed on a frame.', err);
@@ -348,8 +363,16 @@ export default function VirtualTryOn({ mode, color, intensity }: VirtualTryOnPro
         </div>
       )}
       {error && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-900/95 text-white text-xs font-mono p-6">
-          <p className="text-center">{error}</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gray-900/95 p-6 text-center text-white">
+          <p className="text-xs font-mono leading-relaxed">{error}</p>
+          <a
+            href="https://wa.me/27812355910?text=Hi%20Profuse%20Beauty!%20I%20would%20love%20a%20shade%20match.%20Could%20you%20advise%20me%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#25D366] px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-black transition-colors hover:bg-[#1eb856]"
+          >
+            Ask a shade advisor
+          </a>
         </div>
       )}
       {cameraReady && !aiReady && !error && !aiFailed && (
@@ -359,12 +382,12 @@ export default function VirtualTryOn({ mode, color, intensity }: VirtualTryOnPro
       )}
       {cameraReady && !aiReady && aiFailed && (
         <div className="absolute bottom-2 left-2 bg-black/70 text-red-300 text-[10px] font-mono px-2 py-1 rounded max-w-[90%]">
-          Live shade tracking couldn't start (camera still works) — see browser console for details
+          Live shade tracking could not start (camera still works). See browser console for details
         </div>
       )}
       {cameraReady && aiReady && (
         <div className={`absolute bottom-2 left-2 text-[10px] font-mono px-2 py-1 rounded ${faceDetected ? 'bg-green-900/70 text-green-300' : 'bg-black/60 text-amber-300'}`}>
-          {faceDetected ? '● Face detected — tracking active' : '○ Looking for your face…'}
+          {faceDetected ? '● Face detected: tracking active' : '○ Looking for your face…'}
         </div>
       )}
       {runtimeError && (

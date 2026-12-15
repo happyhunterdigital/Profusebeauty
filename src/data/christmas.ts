@@ -33,6 +33,10 @@ export const CHRISTMAS_HERO = {
     'https://res.cloudinary.com/dafc66cma/image/upload/v1797345990/Profuse_Beauty_Cosmetic__mobile_hero_image_ujs6ia.jpg',
 };
 
+/** 1200x630 social share image (Facebook, WhatsApp, X, LinkedIn) from the desktop hero. */
+export const CHRISTMAS_SOCIAL_IMAGE =
+  'https://res.cloudinary.com/dafc66cma/image/upload/q_auto,f_auto,w_1200,h_630,c_fill,g_east/v1797345991/Profuse_Beauty_Cosmetic_hero_image_n10ghu.jpg';
+
 /** Adds Cloudinary delivery transforms without touching already-optimised URLs. */
 export const cld = (url: string, transform = 'q_auto,f_auto') => {
   if (!url || !url.includes('cloudinary.com') || url.includes('/upload/q_auto')) return url;
@@ -179,63 +183,6 @@ export interface ChristmasBagLine {
   selections: Record<string, string>;
   selectorLabels: Record<string, string>;
 }
-
-export interface ShadeGuideEntry {
-  id: string;
-  name: string;
-  hex: string;
-  shades: string[];
-  undertone: string;
-  description: string;
-}
-
-export const SHADE_GUIDE: ShadeGuideEntry[] = [
-  {
-    id: 'warm-honey',
-    name: 'Warm Honey',
-    hex: '#E8C9A0',
-    shades: ['05', '06'],
-    undertone: 'Golden · warm',
-    description:
-      'Fair to light skin with a sun-warmed golden undertone. Shade 05 for the fairest, 06 for a touch more depth.',
-  },
-  {
-    id: 'golden-caramel',
-    name: 'Golden Caramel',
-    hex: '#D1A97A',
-    shades: ['07', '08'],
-    undertone: 'Caramel · golden-neutral',
-    description:
-      'Light-to-medium skin with a caramel, golden-neutral undertone. Shade 07 sits neutral, 08 leans slightly warm.',
-  },
-  {
-    id: 'rich-amber',
-    name: 'Rich Amber',
-    hex: '#B3835A',
-    shades: ['09', '10'],
-    undertone: 'Amber · warm',
-    description:
-      'Medium skin with a rich amber, red-gold undertone. Shade 09 is your everyday match, 10 adds warmth for summer.',
-  },
-  {
-    id: 'deep-mahogany',
-    name: 'Deep Mahogany',
-    hex: '#8C5F3F',
-    shades: ['11', '12'],
-    undertone: 'Mahogany · warm',
-    description:
-      'Medium-deep skin with a warm mahogany, red-brown undertone. Shade 11 for a soft finish, 12 for a deeper statement.',
-  },
-  {
-    id: 'espresso-rich',
-    name: 'Espresso Rich',
-    hex: '#5C3A25',
-    shades: ['35'],
-    undertone: 'Espresso · deep neutral',
-    description:
-      'Deep skin with a rich espresso, neutral-cool undertone. Shade 35 gives full, even coverage without ashiness.',
-  },
-];
 
 /** Builds a wa.me link with a pre-filled message. */
 export const whatsappLink = (message: string) =>
