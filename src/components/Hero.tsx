@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, Award, Check, Crown, Gift, Sparkles, Truck } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { CHRISTMAS_HERO, cld } from '../data/christmas';
+import { CHRISTMAS_DELIVERY_FEE, CHRISTMAS_HERO, cld, rand } from '../data/christmas';
 
 interface HeroProps {
   isDarkMode?: boolean;
@@ -10,7 +10,7 @@ interface HeroProps {
   /**
    * "christmas" renders the December campaign hero instead of the evergreen
    * slider. It uses a real <picture> element so phones fetch the 9:16 vertical
-   * art and desktop fetches the 16:9 banner — no wasted bytes, no text sitting
+   * art and desktop fetches the 16:9 banner: no wasted bytes, no text sitting
    * on top of the bottles.
    */
   variant?: 'default' | 'christmas';
@@ -60,7 +60,7 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
         aria-label="Profuse Beauty Christmas gift edit"
         className="relative isolate overflow-hidden bg-[#08080A]"
       >
-        {/* Warm golden bokeh — pure CSS, no extra requests */}
+        {/* Warm golden bokeh: pure CSS, no extra requests */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -top-28 right-[-12%] h-80 w-80 rounded-full bg-[#D4AF37]/20 blur-[120px]" />
           <div className="absolute bottom-[-6rem] left-[-10%] h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-[110px]" />
@@ -104,7 +104,7 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
               className="mx-auto mt-5 max-w-md font-inter text-sm leading-relaxed text-[#F3E5AB]/70 sm:text-base lg:mx-0"
             >
               Three limited-edition Christmas combos, wrapped in black &amp; gold. HD coverage,
-              waterproof removal and festive colour — delivered nationwide across South Africa.
+              waterproof removal and festive colour, delivered nationwide across South Africa.
             </motion.p>
 
             <motion.div
@@ -132,7 +132,7 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-[#F3E5AB]/55 lg:justify-start">
               <span className="inline-flex items-center gap-1.5">
-                <Truck className="h-3.5 w-3.5 text-[#D4AF37]" /> Free delivery over R500
+                <Truck className="h-3.5 w-3.5 text-[#D4AF37]" /> Nationwide delivery {rand(CHRISTMAS_DELIVERY_FEE)}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Gift className="h-3.5 w-3.5 text-[#D4AF37]" /> Gift-ready packaging
@@ -143,7 +143,7 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
             </div>
           </div>
 
-          {/* Product stage — <picture> art direction lives here */}
+          {/* Product stage: <picture> art direction lives here */}
           <div>
             <div className="relative mx-auto w-full max-w-[440px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-none">
               <div
@@ -175,7 +175,7 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
                         'q_auto,f_auto,w_720',
                       )} 720w`}
                       sizes="(min-width: 768px) 52vw, 92vw"
-                      alt="Profuse Beauty Christmas gift edit — HD Liquid Foundation, eyeshadow palette, highlighter and brush on a black and gold stage"
+                      alt="Profuse Beauty Christmas gift edit: HD Liquid Foundation, eyeshadow palette, highlighter and brush on a black and gold stage"
                       width={720}
                       height={1280}
                       fetchPriority="high"

@@ -1,10 +1,12 @@
-import * as functions from "firebase-functions";
-import * as admin from "firebase-admin";
+import { HttpsError, onCall, onRequest } from "firebase-functions/v2/https";
+import { initializeApp } from "firebase-admin/app";
+import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import * as crypto from "crypto";
 
-admin.initializeApp();
+initializeApp();
+const db = getFirestore();
 
-// AI Beauty Assistant — see chatEndpoint.ts / knowledge.ts / deepseekService.ts
+// AI Beauty Assistant: see chatEndpoint.ts / knowledge.ts / deepseekService.ts
 export { beautyChat } from "./chatEndpoint";
 
 const PAYFAST_LIVE_URL = "https://www.payfast.co.za/eng/process";
@@ -96,13 +98,14 @@ function validatePayfastSignature(pfData: Record<string, string>, passphrase: st
 
 /**
  * Callable function to generate an MD5 signature for Payfast checkout.
- * Credentials are stored in Cloud Secret Manager — never in source code.
+ * Credentials are stored in Cloud Secret Manager, never in source code.
  */
-export const generatePayfastSignature = functions
-  .runWith({
+export const generatePayfastSignature = onCall(
+  {
+    region: "us-central1",
     secrets: ["PAYFAST_MERCHANT_ID", "PAYFAST_MERCHANT_KEY", "PAYFAST_PASSPHRASE", "PAYFAST_ENV", "SITE_DOMAIN"],
-  })
-  .https.onCall((data, context) => {
+  },
+  (request) => {
     const merchantId = process.env.PAYFAST_MERCHANT_ID;
     const merchantKey = process.env.PAYFAST_MERCHANT_KEY;
     const passphrase = process.env.PAYFAST_PASSPHRASE;
@@ -110,12 +113,12 @@ export const generatePayfastSignature = functions
     const siteDomain = process.env.SITE_DOMAIN || "localhost:5173";
 
     if (!merchantId || !merchantKey || !passphrase) {
-      throw new functions.https.HttpsError("internal", "Payment configuration is incomplete.");
+      throw new HttpsError("internal", "Payment configuration is incomplete.");
     }
 
-    const { amount, itemName, itemDescription, mPaymentId, returnPath, cancelPath } = data;
+    const { amount, itemName, itemDescription, mPaymentId, returnPath, cancelPath } = request.data ?? {};
     if (!amount || !itemName) {
-      throw new functions.https.HttpsError("invalid-argument", "Missing required Payfast parameters.");
+      throw new HttpsError("invalid-argument", "Missing required Payfast parameters.");
     }
 
     const isProduction = payfastEnv === "production";
@@ -156,9 +159,13 @@ export const generatePayfastSignature = functions
  * Webhook (ITN) to listen for silent Payfast notifications when a payment succeeds.
  * Implements full signature validation, IP checking, and pfValid verification.
  */
-export const payfastWebhook = functions
-  .runWith({ secrets: ["PAYFAST_PASSPHRASE"] })
-  .https.onRequest(async (req, res) => {
+export const payfastWebhook = onRequest(
+  {
+    region: "us-central1",
+    invoker: "public",
+    secrets: ["PAYFAST_PASSPHRASE"],
+  },
+  async (req, res) => {
     const pfData: Record<string, string> = req.body;
     const passphrase = process.env.PAYFAST_PASSPHRASE || "";
 
@@ -198,13 +205,13 @@ export const payfastWebhook = functions
       }
 
       try {
-        await admin.firestore().collection("orders").doc(orderId).set(
+        await db.collection("orders").doc(orderId).set(
           {
             status: "PAID",
             payfastReference: pfData.pf_payment_id || "",
             amountPaid: pfData.amount_gross,
             buyerEmail: pfData.email_address || "",
-            paidAt: admin.firestore.FieldValue.serverTimestamp(),
+            paidAt: FieldValue.serverTimestamp(),
             webhookIp: clientIp,
             webhookValidated: true,
           },

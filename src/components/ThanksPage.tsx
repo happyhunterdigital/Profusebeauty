@@ -38,7 +38,7 @@ export default function ThanksPage({ orderRef, onBackToStore, onShopChristmas }:
         localStorage.removeItem('profuse_beauty_cart');
       }
     } catch {
-      /* storage unavailable — nothing to clear */
+      /* storage unavailable: nothing to clear */
     }
   }, [isChristmasOrder, orderRef]);
 
@@ -87,7 +87,7 @@ export default function ThanksPage({ orderRef, onBackToStore, onShopChristmas }:
         </h1>
         <p className="mx-auto mt-4 max-w-sm font-inter text-sm leading-relaxed text-[#F3E5AB]/65">
           Your payment was accepted and your order is queued. We&rsquo;ll send your confirmation on
-          WhatsApp during business hours, then courier nationwide in 2&ndash;5 working days.
+          WhatsApp during business hours, then courier nationwide in 2 to 5 working days.
         </p>
 
         {orderRef && (
@@ -148,14 +148,14 @@ export default function ThanksPage({ orderRef, onBackToStore, onShopChristmas }:
             Nationwide courier &middot; tracking shared on WhatsApp
           </p>
           <p>
-            Closed the payment page early? Nothing was charged &mdash; message us on{' '}
+            Closed the payment page early? Nothing was charged. Message us on{' '}
             <a
               href={whatsappLink(confirmMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#D4AF37] underline decoration-[#D4AF37]/40 underline-offset-2"
             >
-              +27 60 101 6673
+              {STORE_PHONE_DISPLAY}
             </a>{' '}
             and we&rsquo;ll send a fresh link.
           </p>

@@ -24,6 +24,8 @@ export function setAttribution(code: string) {
 
 /** Capture ?ref=TRACK from the URL and redirect to clean path */
 export function captureAffiliateRefFromURL(): string | null {
+  // On /thanks, ?ref= is a Payfast order reference, not a referral code.
+  if (window.location.pathname.replace(/\/$/, '') === '/thanks') return null;
   const params = new URLSearchParams(window.location.search);
   const ref = params.get('ref');
   if (ref) {

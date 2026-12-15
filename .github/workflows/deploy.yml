@@ -25,7 +25,7 @@ jobs:
       - name: Initialize Scoped Node Environment
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           # Caching is removed to prevent lock file checks inside GitHub Web UI environments
 
       - name: Fetch Verified Dependencies
@@ -83,7 +83,7 @@ jobs:
         run: |
           echo "$FIREBASE_SERVICE_ACCOUNT" > /tmp/gcp-key.json
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp-key.json
-          npx firebase-tools@13 deploy --only firestore:rules --project profusebeauty-682fb --non-interactive
+          npx firebase-tools@15.34.0 deploy --only firestore:rules --project profusebeauty-682fb --non-interactive
           rm -f /tmp/gcp-key.json
 
       # Step 8: Deploy Cloud Functions (beautyChat, payfast) when credentials are present.
@@ -111,5 +111,5 @@ jobs:
         run: |
           echo "$FIREBASE_SERVICE_ACCOUNT" > /tmp/gcp-key.json
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp-key.json
-          npx firebase-tools@13 deploy --only functions --project profusebeauty-682fb --non-interactive
+          npx firebase-tools@15.34.0 deploy --only functions --project profusebeauty-682fb --non-interactive
           rm -f /tmp/gcp-key.json

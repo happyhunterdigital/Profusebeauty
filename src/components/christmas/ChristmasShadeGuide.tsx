@@ -40,7 +40,7 @@ export default function ChristmasShadeGuide() {
           </h2>
           <p className="mt-4 font-inter text-sm leading-relaxed text-[#F3E5AB]/60">
             Live virtual try-on is paused for the holidays, so we mapped our golden undertones by
-            hand. Match your undertone below, note your shade number, or ask a human — our Shade
+            hand. Match your undertone below, note your shade number, or ask a human. Our Shade
             Advisor replies on WhatsApp.
           </p>
         </div>

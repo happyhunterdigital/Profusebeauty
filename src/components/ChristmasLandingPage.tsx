@@ -25,11 +25,12 @@ import ChristmasBagDrawer from './christmas/ChristmasBagDrawer';
 import {
   CHRISTMAS_BAG_STORAGE_KEY,
   CHRISTMAS_COMBOS,
+  CHRISTMAS_DELIVERY_FEE,
   ChristmasBagLine,
   ChristmasCombo,
-  FREE_DELIVERY_THRESHOLD,
   STORE_EMAIL,
   STORE_PHONE_DISPLAY,
+  STORE_PHONE_E164,
   cld,
   rand,
   whatsappLink,
@@ -60,7 +61,7 @@ const EDITORIAL_IMAGES = [
 const FAQS = [
   {
     q: 'When will my Christmas order arrive?',
-    a: 'Orders are packed within 1–2 business days and travel nationwide by courier in 2–5 business days. Order early in December to beat the festive rush.',
+    a: `Orders are packed within 1 to 2 business days and travel nationwide by courier in 2 to 5 business days, with delivery charged at ${rand(CHRISTMAS_DELIVERY_FEE)}. Order early in December to beat the festive rush.`,
   },
   {
     q: 'What if my foundation shade is not quite right?',
@@ -80,11 +81,36 @@ const FAQS = [
   },
 ];
 
+/**
+ * Bags saved while the Festive Colour Edit still had a highlighter tone picker
+ * carry a tone selection. The picker has been removed, so strip it and merge
+ * any lines that now collapse onto the same key.
+ */
+const normaliseStoredBag = (lines: ChristmasBagLine[]): ChristmasBagLine[] => {
+  const merged = new Map<string, ChristmasBagLine>();
+  for (const line of lines) {
+    let normalised = line;
+    if (line.comboId === 'xmas-colour-edit') {
+      const selections = { ...line.selections };
+      const selectorLabels = { ...line.selectorLabels };
+      delete selections.highlighter;
+      delete selectorLabels.highlighter;
+      normalised = { ...line, key: line.comboId, selections, selectorLabels };
+    }
+    const existing = merged.get(normalised.key);
+    merged.set(
+      normalised.key,
+      existing ? { ...existing, qty: existing.qty + normalised.qty } : normalised,
+    );
+  }
+  return Array.from(merged.values());
+};
+
 export default function ChristmasLandingPage({ onBackToStore }: ChristmasLandingPageProps) {
   const [bag, setBag] = useState<ChristmasBagLine[]>(() => {
     try {
       const raw = localStorage.getItem(CHRISTMAS_BAG_STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as ChristmasBagLine[]) : [];
+      return raw ? normaliseStoredBag(JSON.parse(raw) as ChristmasBagLine[]) : [];
     } catch {
       return [];
     }
@@ -97,7 +123,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
     try {
       localStorage.setItem(CHRISTMAS_BAG_STORAGE_KEY, JSON.stringify(bag));
     } catch {
-      /* storage disabled — bag still works for this visit */
+      /* storage disabled: bag still works for this visit */
     }
   }, [bag]);
 
@@ -117,7 +143,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
     }
     tag.setAttribute(
       'content',
-      'Shop Profuse Beauty Christmas combos: HD Liquid Foundation, waterproof makeup remover, eyeshadow palette and highlighter from R550. Free nationwide delivery over R500 across South Africa.',
+      `Shop Profuse Beauty Christmas combos: HD Liquid Foundation, waterproof makeup remover, eyeshadow palette and highlighter from R550. Nationwide delivery ${rand(CHRISTMAS_DELIVERY_FEE)} across South Africa.`,
     );
 
     return () => {
@@ -141,9 +167,10 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
     const selectorLabels = Object.fromEntries(
       combo.selectors.map((selector) => [selector.key, selector.label]),
     );
-    const key = `${combo.id}::${combo.selectors
-      .map((selector) => selections[selector.key])
-      .join('|')}`;
+    const key =
+      combo.selectors.length === 0
+        ? combo.id
+        : `${combo.id}::${combo.selectors.map((selector) => selections[selector.key]).join('|')}`;
 
     setBag((prev) => {
       const existing = prev.find((line) => line.key === key);
@@ -194,10 +221,10 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
         <p className="mx-auto flex max-w-6xl items-center justify-center gap-2 text-center font-inter text-[9px] font-black uppercase tracking-[0.16em] sm:text-[10px] sm:tracking-[0.2em]">
           <Sparkles className="h-3.5 w-3.5 shrink-0" />
           <span className="hidden sm:inline">
-            Christmas 2026 · Limited holiday combos · Free nationwide delivery over {rand(FREE_DELIVERY_THRESHOLD)}
+            Christmas 2026 · Limited holiday combos · Nationwide delivery {rand(CHRISTMAS_DELIVERY_FEE)}
           </span>
           <span className="sm:hidden">
-            Christmas Edit · Free delivery over {rand(FREE_DELIVERY_THRESHOLD)}
+            Christmas Edit · Delivery {rand(CHRISTMAS_DELIVERY_FEE)}
           </span>
         </p>
       </div>
@@ -266,7 +293,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
         <section aria-label="Why shop the Christmas edit" className="border-y border-[#D4AF37]/15 bg-[#0B0B0D]">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-5 px-5 py-6 sm:grid-cols-4 sm:px-8">
             {[
-              { icon: Truck, title: 'Nationwide delivery', note: 'Courier across South Africa' },
+              { icon: Truck, title: 'Nationwide delivery', note: `Courier across South Africa (${rand(CHRISTMAS_DELIVERY_FEE)})` },
               { icon: Gift, title: 'Gift-ready', note: 'Black & Gold packaging' },
               { icon: ShieldCheck, title: 'Secure Payfast', note: 'Card & Instant EFT' },
               { icon: MessageCircle, title: 'Shade advisor', note: 'A real human on WhatsApp' },
@@ -300,7 +327,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
               </h2>
               <p className="mt-4 font-inter text-sm leading-relaxed text-[#F3E5AB]/60">
                 Bundled the way a makeup artist packs a kit: the foundation, the remover, the colour
-                and the tools — one price, wrapped and ready.
+                and the tools: one price, wrapped and ready.
               </p>
             </div>
 
@@ -312,7 +339,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
 
             <p className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-inter text-[9px] uppercase tracking-[0.16em] text-[#F3E5AB]/35">
               <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3 w-3 text-[#D4AF37]" /> Free delivery over {rand(FREE_DELIVERY_THRESHOLD)}
+                <Check className="h-3 w-3 text-[#D4AF37]" /> Nationwide delivery {rand(CHRISTMAS_DELIVERY_FEE)}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="h-3 w-3 text-[#D4AF37]" /> 30-day shade swaps
@@ -372,7 +399,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
                 {
                   icon: Heart,
                   title: 'For her, from you',
-                  note: 'Add a handwritten note at checkout — we will tuck it inside.',
+                  note: 'Add a handwritten note at checkout: we will tuck it inside.',
                 },
                 {
                   icon: Gift,
@@ -420,12 +447,12 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
                 {
                   step: '01',
                   title: 'Pick your combo',
-                  note: 'Choose the trio, the duo or the colour edit and select your shade.',
+                  note: 'Choose the trio, the duo or the colour edit, then pick your foundation shade where needed.',
                 },
                 {
                   step: '02',
                   title: 'Add delivery details',
-                  note: 'Tell us where to send it — anywhere in South Africa.',
+                  note: 'Tell us where to send it: anywhere in South Africa.',
                 },
                 {
                   step: '03',
@@ -454,7 +481,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
                 <div>
                   <p className="font-serif text-base text-[#F3E5AB]">Prefer to order on WhatsApp?</p>
                   <p className="font-inter text-[10px] text-[#F3E5AB]/45">
-                    Send us your combo and shade — we will do the rest.
+                    Send us your combo and shade: we will do the rest.
                   </p>
                 </div>
               </div>
@@ -585,10 +612,10 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
                 </li>
                 <li>
                   <a
-                    href="tel:+27812355910"
+                    href={`tel:${STORE_PHONE_E164}`}
                     className="inline-flex items-center gap-2 hover:text-[#F3E5AB]"
                   >
-                    <Phone className="h-3 w-3" /> 081 235 5910
+                    <Phone className="h-3 w-3" /> {STORE_PHONE_DISPLAY}
                   </a>
                 </li>
                 <li className="inline-flex items-center gap-2">
@@ -602,8 +629,8 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
                 Christmas ordering
               </h3>
               <ul className="mt-3 space-y-2 font-inter text-[10px] text-[#F3E5AB]/50">
-                <li>Free delivery over {rand(FREE_DELIVERY_THRESHOLD)}</li>
-                <li>Courier nationwide · 2–5 business days</li>
+                <li>Nationwide delivery {rand(CHRISTMAS_DELIVERY_FEE)}</li>
+                <li>Courier nationwide · 2 to 5 business days</li>
                 <li>30-day shade swaps</li>
                 <li>Card · Instant EFT · Ozow · EFT</li>
               </ul>

@@ -6,14 +6,16 @@
 export const CHRISTMAS_PATH = '/christmas';
 export const CHRISTMAS_BAG_STORAGE_KEY = 'profuse_christmas_bag_v1';
 
-/** Flat delivery fee below the free-delivery threshold (ZAR). */
-export const CHRISTMAS_DELIVERY_FEE = 95;
-/** Every combo clears this, so the campaign ships free nationwide. */
-export const FREE_DELIVERY_THRESHOLD = 500;
+/**
+ * Flat nationwide delivery fee (ZAR), charged on every order.
+ * Matches the main store delivery fee charged in CartDrawer.
+ */
+export const CHRISTMAS_DELIVERY_FEE = 120;
 
-/** Store WhatsApp number used across the site (+27 60 101 6673). */
-export const STORE_WHATSAPP = '27601016673';
-export const STORE_PHONE_DISPLAY = '+27 60 101 6673';
+/** Store contact number for WhatsApp and direct calls: 081 235 5910. */
+export const STORE_WHATSAPP = '27812355910';
+export const STORE_PHONE_DISPLAY = '081 235 5910';
+export const STORE_PHONE_E164 = '+27812355910';
 export const STORE_EMAIL = 'info@profusebeauty.co.za';
 
 export const EFT_DETAILS = {
@@ -77,8 +79,6 @@ export const FOUNDATION_SHADE_OPTIONS = [
   'Shade 35',
 ];
 
-export const HIGHLIGHTER_TONE_OPTIONS = ['Champagne Gold', 'Rose Gold', 'Bronze Glow'];
-
 export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
   {
     id: 'xmas-flawless-trio',
@@ -94,9 +94,9 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     imageAlt:
       'Profuse Beauty HD Liquid Foundation and waterproof makeup remover with a free foundation brush',
     includes: [
-      '1x HD Liquid Foundation 30ml — camera-ready, long-wear coverage',
-      '1x Waterproof Makeup Remover — melts off long-wear makeup',
-      'FREE duo-fibre foundation brush — professional-grade softness',
+      '1x HD Liquid Foundation 30ml: camera-ready, long-wear coverage',
+      '1x Waterproof Makeup Remover: melts off long-wear makeup',
+      'FREE duo-fibre foundation brush: professional-grade softness',
     ],
     selectors: [
       {
@@ -118,7 +118,7 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     badge: 'Mix & Match',
     name: 'The Two-Shade Foundation Duo',
     shortName: 'Foundation Duo',
-    tagline: 'Two HD Liquid Foundations — mix shades, contour, or gift the second bottle.',
+    tagline: 'Two HD Liquid Foundations. Mix shades, contour, or gift the second bottle.',
     was: 750,
     now: 640,
     save: 110,
@@ -126,8 +126,8 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
       'https://res.cloudinary.com/dafc66cma/image/upload/v1797345990/Profuse_Beauty_Two_HD_Liquid_foundation_bottles_on_pedestal__y1czky.jpg',
     imageAlt: 'Two Profuse Beauty HD Liquid Foundation bottles on a black and gold pedestal',
     includes: [
-      '2x HD Liquid Foundation 30ml — full coverage, matte finish',
-      'Two independent shade picks — one for you, one to gift',
+      '2x HD Liquid Foundation 30ml: full coverage, matte finish',
+      'Two independent shade picks: one for you, one to gift',
       'Perfect for mixing your own highlight and contour shades',
     ],
     selectors: [
@@ -160,19 +160,11 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     imageAlt:
       'Profuse Beauty eyeshadow palette and pigment highlighter on a marble pedestal',
     includes: [
-      '1x 12-pan eyeshadow palette — mattes, shimmers and glitters',
-      '1x Intense Highlighter with SPF 25 — velvet matte, full coverage',
+      '1x 12-pan eyeshadow palette: mattes, shimmers and glitters',
+      '1x Intense Highlighter with SPF 25: velvet matte, full coverage',
       'Waterproof, highly pigmented formulas made for long December nights',
     ],
-    selectors: [
-      {
-        key: 'highlighter',
-        label: 'Choose your highlighter tone',
-        options: HIGHLIGHTER_TONE_OPTIONS,
-        placeholder: 'Choose a tone',
-        helper: 'Champagne suits golden undertones, rose suits cool, bronze suits deep.',
-      },
-    ],
+    selectors: [],
   },
 ];
 
@@ -259,4 +251,4 @@ export const rand = (value: number) =>
 export const comboSelectionSummary = (
   combo: ChristmasCombo,
   selections: Record<string, string>,
-) => combo.selectors.map((s) => `${s.label}: ${selections[s.key] || '—'}`).join(' · ');
+) => combo.selectors.map((s) => `${s.label}: ${selections[s.key] || 'Not selected'}`).join(' · ');

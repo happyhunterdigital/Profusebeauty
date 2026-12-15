@@ -21,7 +21,6 @@ import {
   ChristmasBagLine,
   CHRISTMAS_DELIVERY_FEE,
   EFT_DETAILS,
-  FREE_DELIVERY_THRESHOLD,
   cld,
   rand,
   whatsappLink,
@@ -110,10 +109,8 @@ export default function ChristmasBagDrawer({
     () => items.reduce((sum, line) => sum + line.price * line.qty, 0),
     [items],
   );
-  const delivery = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : CHRISTMAS_DELIVERY_FEE;
+  const delivery = subtotal === 0 ? 0 : CHRISTMAS_DELIVERY_FEE;
   const total = subtotal + delivery;
-  const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
-  const progress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
   const detailsComplete = Boolean(
     details.name.trim() && details.phone.trim() && details.address.trim(),
   );
@@ -121,19 +118,17 @@ export default function ChristmasBagDrawer({
   const orderLines = items
     .map((line) => {
       const options = selectionText(line);
-      return `• ${line.name}${options ? ` (${options})` : ''} ×${line.qty} — ${rand(
+      return `• ${line.name}${options ? ` (${options})` : ''} ×${line.qty}: ${rand(
         line.price * line.qty,
       )}`;
     })
     .join('\n');
 
-  const customerBlock = `Name: ${details.name || '—'}\nPhone: ${details.phone || '—'}\nDelivery address: ${
-    details.address || '—'
+  const customerBlock = `Name: ${details.name || 'Not provided'}\nPhone: ${details.phone || 'Not provided'}\nDelivery address: ${
+    details.address || 'Not provided'
   }\nOrder ref: ${orderRef}`;
 
-  const totalsBlock = `Subtotal: ${rand(subtotal)}\nDelivery: ${
-    delivery === 0 ? 'FREE' : rand(delivery)
-  }\nTotal: ${rand(total)}`;
+  const totalsBlock = `Subtotal: ${rand(subtotal)}\nDelivery: ${rand(delivery)}\nTotal: ${rand(total)}`;
 
   const buildWhatsAppMessage = (intro: string) =>
     whatsappLink(
@@ -256,24 +251,16 @@ export default function ChristmasBagDrawer({
               </div>
             ) : (
               <>
-                {/* Free delivery progress */}
+                {/* Delivery */}
                 <div className="rounded-2xl border border-[#D4AF37]/20 bg-[#121215] p-4">
                   <div className="flex items-center gap-2">
                     <Truck className="h-4 w-4 text-[#D4AF37]" />
                     <p className="font-inter text-[10px] font-bold uppercase tracking-[0.12em] text-[#F3E5AB]/80">
-                      {remainingForFree === 0
-                        ? 'Free nationwide delivery unlocked'
-                        : `${rand(remainingForFree)} away from free delivery`}
+                      Flat nationwide delivery: {rand(CHRISTMAS_DELIVERY_FEE)}
                     </p>
                   </div>
-                  <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[#08080A]">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] transition-all duration-500"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-                  <p className="mt-2 font-inter text-[9px] text-[#F3E5AB]/40">
-                    Free delivery on orders over {rand(FREE_DELIVERY_THRESHOLD)}.
+                  <p className="mt-2 font-inter text-[9px] leading-relaxed text-[#F3E5AB]/40">
+                    Delivery is charged on every Christmas order, whatever the total.
                   </p>
                 </div>
 
@@ -463,7 +450,7 @@ export default function ChristmasBagDrawer({
                 {method === 'whatsapp' && (
                   <div className="mt-3 rounded-2xl border border-[#D4AF37]/25 bg-[#121215] p-4 font-inter text-[10px] leading-relaxed text-[#F3E5AB]/60">
                     We will open WhatsApp with your combos, shades, totals and delivery details
-                    already written out. Just hit send — a stylist will confirm stock and payment.
+                    already written out. Just hit send. A stylist will confirm stock and payment.
                   </div>
                 )}
 
@@ -489,9 +476,7 @@ export default function ChristmasBagDrawer({
                   <span className="inline-flex items-center gap-1.5">
                     <Truck className="h-3 w-3" /> Delivery
                   </span>
-                  <span className={delivery === 0 ? 'text-emerald-300' : undefined}>
-                    {delivery === 0 ? 'FREE' : rand(delivery)}
-                  </span>
+                  <span>{rand(delivery)}</span>
                 </div>
                 <div className="flex items-end justify-between border-t border-[#D4AF37]/15 pt-2">
                   <span className="font-inter text-[10px] font-bold uppercase tracking-[0.16em] text-[#F3E5AB]/70">

@@ -39,7 +39,7 @@ const SOCIAL_LINKS = [
   { label: 'Instagram', href: 'https://www.instagram.com/profusebeauty', icon: <InstagramIcon />, color: 'hover:text-pink-500' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@profusebeauty', icon: <TikTokIcon />, color: 'hover:text-gray-900' },
   { label: 'Facebook', href: 'https://www.facebook.com/profusebeauty', icon: <FacebookIcon />, color: 'hover:text-blue-600' },
-  { label: 'WhatsApp', href: 'https://wa.me/27601016673?text=Hi%20Profuse%20Beauty%2C%20I%20just%20booked%20a%20shade%20matching%20session%21', icon: <WhatsAppIcon />, color: 'hover:text-green-500' },
+  { label: 'WhatsApp', href: 'https://wa.me/27812355910?text=Hi%20Profuse%20Beauty%2C%20I%20just%20booked%20a%20shade%20matching%20session%21', icon: <WhatsAppIcon />, color: 'hover:text-green-500' },
   { label: 'Email', href: 'mailto:info@profusebeauty.co.za', icon: <EmailIcon />, color: 'hover:text-rose-500' },
 ]
 
@@ -143,7 +143,7 @@ function buildEmailHtml(data: FormData, locationName: string, city: string): str
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:32px;">
                 <tr>
                   <td align="center">
-                    <a href="https://wa.me/27601016673?text=Hi%20Profuse%20Beauty%2C%20I%20have%20a%20question%20about%20my%20shade%20matching%20booking%20on%20${EVENT_DATE}."
+                    <a href="https://wa.me/27812355910?text=Hi%20Profuse%20Beauty%2C%20I%20have%20a%20question%20about%20my%20shade%20matching%20booking%20on%20${EVENT_DATE}."
                       style="display:inline-block;background:#25D366;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:14px 32px;border-radius:50px;letter-spacing:0.5px;">
                       💬 Message us on WhatsApp
                     </a>
@@ -242,7 +242,7 @@ export default function ShadeMatchForm() {
         message: {
           subject: `Booking Confirmed: Your Shade Matching Session — ${EVENT_DATE}`,
           html: buildEmailHtml(formData, locationName, city),
-          text: `Hi ${formData.fullName}, your shade matching session at ${locationName} on ${EVENT_DATE} at ${formData.time} is confirmed! Questions? WhatsApp us: +27 60 101 6673`,
+          text: `Hi ${formData.fullName}, your shade matching session at ${locationName} on ${EVENT_DATE} at ${formData.time} is confirmed! Questions? WhatsApp us: 081 235 5910`,
         },
         createdAt: serverTimestamp(),
       })
@@ -346,7 +346,7 @@ export default function ShadeMatchForm() {
               <input
                 type="tel"
                 name="phone"
-                placeholder="e.g. 060 101 6673"
+                placeholder="e.g. 081 235 5910"
                 value={formData.phone}
                 onChange={handleInputChange}
                 required
@@ -411,7 +411,7 @@ export default function ShadeMatchForm() {
 
           {/* WhatsApp CTA */}
           <a
-            href={`https://wa.me/27601016673?text=Hi%20Profuse%20Beauty%2C%20I%20just%20booked%20a%20shade%20matching%20session%20on%20${encodeURIComponent(EVENT_DATE)}%20at%20${encodeURIComponent(formData.time)}!`}
+            href={`https://wa.me/27812355910?text=Hi%20Profuse%20Beauty%2C%20I%20just%20booked%20a%20shade%20matching%20session%20on%20${encodeURIComponent(EVENT_DATE)}%20at%20${encodeURIComponent(formData.time)}!`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full py-3 mb-4 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#1ebe5d] transition-all text-sm"

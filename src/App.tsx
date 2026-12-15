@@ -125,6 +125,11 @@ export default function App() {
   const [shopCategoryFilter, setShopCategoryFilter] = useState<string | undefined>(undefined);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [currentPath, setCurrentPath] = useState<string>(window.location.pathname);
+  // Capture once at startup: on /thanks the ?ref= value is a Payfast order
+  // reference, and the affiliate interceptor below must not strip it before render.
+  const [thanksOrderRef] = useState<string | null>(
+    () => new URLSearchParams(window.location.search).get('ref'),
+  );
   const [isAdminAuth, setIsAdminAuth] = useState<boolean>(false);
   const [isUserAuth, setIsUserAuth] = useState<boolean>(true); // Mock user logged in
 
@@ -133,9 +138,11 @@ export default function App() {
       const saved = localStorage.getItem('profuse_beauty_cart');
       if (saved) setCart(JSON.parse(saved));
       
-      // Affiliate Tracking Interceptor
+      // Affiliate Tracking Interceptor. Skipped on /thanks, where ?ref= is the
+      // Payfast order reference rather than a referral code.
       const params = new URLSearchParams(window.location.search);
-      const refCode = params.get('ref');
+      const isThanksPathname = window.location.pathname.replace(/\/$/, '') === '/thanks';
+      const refCode = isThanksPathname ? null : params.get('ref');
       if (refCode) {
         // Store referral code for 30 days
         const expirationDate = new Date();
@@ -319,7 +326,7 @@ export default function App() {
   }
 
   if (isThanksPath) {
-    const orderRef = new URLSearchParams(window.location.search).get('ref');
+    const orderRef = thanksOrderRef;
     return (
       <ThanksPage
         orderRef={orderRef}
