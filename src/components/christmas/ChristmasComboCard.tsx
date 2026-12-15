@@ -1,10 +1,11 @@
 // File: src/components/christmas/ChristmasComboCard.tsx
 import React, { useMemo, useState } from 'react';
-import { Check, Gift, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react';
+import { Check, Gift, MessageCircle, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react';
 import {
   ChristmasCombo,
   cld,
   rand,
+  whatsappLink,
 } from '../../data/christmas';
 
 interface ChristmasComboCardProps {
@@ -152,6 +153,26 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
             </label>
           ))}
         </div>
+
+        {combo.showShadeAdvisorButton && (
+          <div className="mt-4">
+            <a
+              href={whatsappLink(
+                "Hi Profuse Beauty! I'm shopping The Festive Colour Edit and I'd love help choosing the right highlighter tone. Could you advise me?",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/45 bg-[#25D366]/10 px-4 py-3 font-inter text-[10px] font-black uppercase tracking-[0.16em] text-[#25D366] transition-colors hover:bg-[#25D366]/20"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Ask a shade advisor
+            </a>
+            <p className="mt-1.5 font-inter text-[9px] leading-snug text-[#F3E5AB]/35">
+              Not sure about the highlighter tone? Chat to us first. You can still add the combo
+              straight away.
+            </p>
+          </div>
+        )}
 
         <div className="mt-auto pt-5">
           <button

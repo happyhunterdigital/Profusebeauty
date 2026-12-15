@@ -64,6 +64,8 @@ export interface ChristmasCombo {
   imageAlt: string;
   includes: string[];
   selectors: ChristmasSelector[];
+  /** Show an "Ask a shade advisor" WhatsApp button instead of a selector. */
+  showShadeAdvisorButton?: boolean;
   freeGift?: {
     label: string;
     image: string;
@@ -169,6 +171,7 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
       'Waterproof, highly pigmented formulas made for long December nights',
     ],
     selectors: [],
+    showShadeAdvisorButton: true,
   },
 ];
 

@@ -288,7 +288,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
           <nav className="hidden items-center gap-7 lg:flex">
             {[
               ['Combos', '#combos'],
-              ['Shade Advisor', '#shades'],
+              ['Shade Guide', '#shades'],
               ['Gifting', '#gifting'],
               ['FAQ', '#faq'],
             ].map(([label, href]) => (
