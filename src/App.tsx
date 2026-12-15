@@ -24,6 +24,8 @@ import UserDashboard from './components/UserDashboard';
 import BlogArchive from './components/BlogArchive';
 import BlogPostView from './components/BlogPostView';
 import PromoLandingPage from './components/PromoLandingPage';
+import ChristmasLandingPage from './components/ChristmasLandingPage';
+import ThanksPage from './components/ThanksPage';
 import AffiliateRegister from './components/affiliate/AffiliateRegister';
 import AffiliateDashboard from './components/affiliate/AffiliateDashboard';
 import { captureAffiliateRefFromURL, getActiveReferralCode } from './lib/affiliateTracking';
@@ -202,12 +204,21 @@ export default function App() {
   const isAdminPath = currentPath === '/admin' || currentPath === '/admin/';
   const isProfilePath = currentPath === '/profile' || currentPath === '/profile/';
   const isPromoPath = currentPath === '/promo' || currentPath.startsWith('/promo/');
+  const isChristmasPath = currentPath === '/christmas' || currentPath === '/christmas/';
+  const isThanksPath = currentPath === '/thanks' || currentPath === '/thanks/';
   const isAffiliatePath = currentPath === '/affiliate' || currentPath === '/affiliate/' || currentPath === '/affiliate/register';
 
   // Capture affiliate referral code from URL on every page load
   useEffect(() => {
     captureAffiliateRefFromURL();
   }, []); // empty dep array = run once per full page load
+
+  // Keep in-app routing in sync with the browser back/forward buttons.
+  useEffect(() => {
+    const syncPath = () => setCurrentPath(window.location.pathname);
+    window.addEventListener('popstate', syncPath);
+    return () => window.removeEventListener('popstate', syncPath);
+  }, []);
 
   if (isAdminPath) {
     if (!isAdminAuth) {
@@ -293,6 +304,37 @@ export default function App() {
       window.history.pushState({}, '', '/blog');
       window.scrollTo(0, 0);
     }} />;
+  }
+
+  if (isChristmasPath) {
+    return (
+      <ChristmasLandingPage
+        onBackToStore={() => {
+          setCurrentPath('/');
+          window.history.pushState({}, '', '/');
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  }
+
+  if (isThanksPath) {
+    const orderRef = new URLSearchParams(window.location.search).get('ref');
+    return (
+      <ThanksPage
+        orderRef={orderRef}
+        onBackToStore={() => {
+          setCurrentPath('/');
+          window.history.pushState({}, '', '/');
+          window.scrollTo(0, 0);
+        }}
+        onShopChristmas={() => {
+          setCurrentPath('/christmas');
+          window.history.pushState({}, '', '/christmas');
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
   }
 
   if (isPromoPath) {

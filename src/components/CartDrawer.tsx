@@ -56,6 +56,8 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQty, on
         itemName={`Profusebeauty Order (${cartItems.length} items)`}
         itemDescription={`Order containing ${cartItems.map(i => i.name).join(', ')}. Fulfillment: ${fulfillmentLine}`}
         onCancel={() => setIsCheckoutOpen(false)}
+        returnPath="/thanks"
+        cancelPath="/cart"
       />
     );
   }

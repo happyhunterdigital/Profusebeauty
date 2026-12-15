@@ -8,9 +8,25 @@ interface PayfastCheckoutProps {
   itemName: string;
   itemDescription: string;
   onCancel: () => void;
+  /** Where Payfast sends the shopper after a successful payment. Path only — the
+   *  cloud function allow-lists it and prefixes the site origin. */
+  returnPath?: string;
+  /** Where the shopper lands if they abandon the payment page. */
+  cancelPath?: string;
+  /** Optional order reference. Doubles as the Payfast m_payment_id (and the
+   *  Firestore order document id), so pass one when you already have it. */
+  orderRef?: string;
 }
 
-export default function PayfastCheckout({ amount, itemName, itemDescription, onCancel }: PayfastCheckoutProps) {
+export default function PayfastCheckout({
+  amount,
+  itemName,
+  itemDescription,
+  onCancel,
+  returnPath = '/thanks',
+  cancelPath = '/cart',
+  orderRef,
+}: PayfastCheckoutProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +45,9 @@ export default function PayfastCheckout({ amount, itemName, itemDescription, onC
         amount: amount,
         itemName: itemName,
         itemDescription: itemDescription,
-        mPaymentId: `ORD-${Date.now()}`
+        mPaymentId: orderRef || `ORD-${Date.now()}`,
+        returnPath,
+        cancelPath,
       });
 
       const data = result.data as { signature: string, payload: Record<string, string>, payfastUrl: string };

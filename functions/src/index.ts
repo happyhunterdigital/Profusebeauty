@@ -31,6 +31,48 @@ const PAYFAST_VALID_IPS = [
   "196.6.247.130",
 ];
 
+/**
+ * SITE_DOMAIN is operator-supplied, so it arrives in whatever shape someone typed
+ * into Cloud Secret Manager — "profusebeauty-682fb.web.app", "https://…/", even
+ * "http://localhost:5173". Normalise it once so the redirect URLs are never
+ * double-schemed ("https://https://…") or double-slashed.
+ */
+function normaliseSiteOrigin(rawDomain: string, isProduction: boolean): string {
+  const trimmed = (rawDomain || "").trim().replace(/\/+$/, "");
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `${isProduction ? "https" : "http"}://${trimmed}`;
+}
+
+/**
+ * Only these destinations may be used after a payment. The client sends a path,
+ * never a full URL, so a tampered request cannot turn Payfast's return_url into
+ * an open redirect.
+ */
+const ALLOWED_AFTER_PAYMENT_PATHS: RegExp[] = [
+  /^\/$/,
+  /^\/cart\/?$/,
+  /^\/christmas\/?$/,
+  /^\/thanks(\?ref=[A-Za-z0-9_-]{1,64})?$/,
+];
+
+function safeRedirectPath(value: unknown, fallback: string): string {
+  if (typeof value !== "string") return fallback;
+  const candidate = value.trim();
+  if (candidate.length > 120) return fallback;
+  if (!candidate.startsWith("/") || candidate.startsWith("//")) return fallback;
+  return ALLOWED_AFTER_PAYMENT_PATHS.some((pattern) => pattern.test(candidate))
+    ? candidate
+    : fallback;
+}
+
+/** m_payment_id doubles as the Firestore order document id, so keep it URL-safe. */
+function safePaymentId(value: unknown): string {
+  if (typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value.trim())) {
+    return value.trim();
+  }
+  return `ORD-${Date.now()}`;
+}
+
 function validatePayfastSignature(pfData: Record<string, string>, passphrase: string): boolean {
   const receivedSignature = pfData.signature;
   if (!receivedSignature) return false;
@@ -71,21 +113,23 @@ export const generatePayfastSignature = functions
       throw new functions.https.HttpsError("internal", "Payment configuration is incomplete.");
     }
 
-    const { amount, itemName, itemDescription, mPaymentId } = data;
+    const { amount, itemName, itemDescription, mPaymentId, returnPath, cancelPath } = data;
     if (!amount || !itemName) {
       throw new functions.https.HttpsError("invalid-argument", "Missing required Payfast parameters.");
     }
 
     const isProduction = payfastEnv === "production";
     const notifyPath = `https://us-central1-${process.env.GCLOUD_PROJECT || ""}.cloudfunctions.net/payfastWebhook`;
+    const siteOrigin = normaliseSiteOrigin(siteDomain, isProduction);
 
     const payload: Record<string, string> = {
       merchant_id: merchantId,
       merchant_key: merchantKey,
-      return_url: isProduction ? `https://${siteDomain}/admin` : `http://${siteDomain}/admin`,
-      cancel_url: isProduction ? `https://${siteDomain}/cart` : `http://${siteDomain}/cart`,
+      // Shoppers land on the thank-you page (or the page they paid from), never on /admin.
+      return_url: `${siteOrigin}${safeRedirectPath(returnPath, "/thanks")}`,
+      cancel_url: `${siteOrigin}${safeRedirectPath(cancelPath, "/cart")}`,
       notify_url: notifyPath,
-      m_payment_id: mPaymentId || `ORD-${Date.now()}`,
+      m_payment_id: safePaymentId(mPaymentId),
       amount: parseFloat(amount).toFixed(2),
       item_name: itemName,
       item_description: itemDescription || "",

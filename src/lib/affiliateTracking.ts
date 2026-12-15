@@ -51,7 +51,7 @@ export async function logAffiliateClick(opts: {
       ...opts,
       converted: false,
       timestamp: serverTimestamp(),
-    } as Partial<AffiliateClick>);
+    } as unknown as Partial<AffiliateClick>);
   } catch (e) {
     console.warn('Click logging failed', e);
   }
