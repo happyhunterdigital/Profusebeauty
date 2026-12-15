@@ -244,7 +244,7 @@ export default function ChristmasBagDrawer({
                 <button
                   type="button"
                   onClick={onBrowse}
-                  className="mt-5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] px-6 py-3 font-inter text-[10px] font-black uppercase tracking-[0.16em] text-[#08080A]"
+                  className="mt-5 rounded-[6px] bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] px-6 py-3 font-inter text-[10px] font-black uppercase tracking-[0.16em] text-[#08080A]"
                 >
                   Browse the combos
                 </button>
@@ -494,7 +494,7 @@ export default function ChristmasBagDrawer({
                 type="button"
                 onClick={handlePrimaryAction}
                 disabled={!canProceed}
-                className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-inter text-[11px] font-black uppercase tracking-[0.14em] transition-all ${
+                className={`mt-3 flex w-full items-center justify-center gap-2 rounded-[6px] px-5 py-3.5 font-inter text-[11px] font-black uppercase tracking-[0.14em] transition-all ${
                   canProceed
                     ? 'bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] text-[#08080A] hover:shadow-[0_14px_35px_-14px_rgba(212,175,55,0.85)]'
                     : 'cursor-not-allowed border border-[#D4AF37]/20 bg-[#121215] text-[#F3E5AB]/35'

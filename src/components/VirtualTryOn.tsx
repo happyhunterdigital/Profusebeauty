@@ -369,7 +369,7 @@ export default function VirtualTryOn({ mode, color, intensity }: VirtualTryOnPro
             href="https://wa.me/27812355910?text=Hi%20Profuse%20Beauty!%20I%20would%20love%20a%20shade%20match.%20Could%20you%20advise%20me%3F"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#25D366] px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-black transition-colors hover:bg-[#1eb856]"
+            className="rounded-[6px] border border-[#D4AF37]/50 bg-[#121215] px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#F3E5AB] transition-colors hover:bg-[#D4AF37]/10"
           >
             Ask a shade advisor
           </a>

@@ -1,6 +1,6 @@
 // File: src/components/Hero.tsx
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, Award, Check, Crown, Gift, MessageCircle, Sparkles, Truck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, Check, Crown, Gift, MessageCircle, Truck } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { CHRISTMAS_DELIVERY_FEE, CHRISTMAS_HERO, cld, rand, whatsappLink } from '../data/christmas';
 
@@ -100,9 +100,8 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/[0.07] px-4 py-1.5"
+              className="inline-flex items-center gap-2 rounded-[6px] border border-[#D4AF37]/30 bg-[#D4AF37]/[0.07] px-4 py-1.5"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
               <span className="font-inter text-[10px] uppercase tracking-[0.26em] text-[#F3E5AB]">
                 The Christmas Edit · Limited
               </span>
@@ -116,7 +115,7 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
             >
               Merry,
               <br className="hidden sm:block" /> Flawless{' '}
-              <span className="italic text-[#D4AF37]">&amp;</span>
+              <span className="text-[#D4AF37]">&amp;</span>
               <br className="hidden sm:block" /> Golden.
             </motion.h1>
 
@@ -140,7 +139,7 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
                 type="button"
                 onClick={onShopCombos}
                 data-analytics-id="xmas-hero-cta"
-                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37] px-7 py-3.5 text-[11px] font-black uppercase tracking-[0.18em] text-[#08080A] shadow-[0_14px_40px_-14px_rgba(212,175,55,0.8)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-[6px] bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37] px-7 py-3.5 text-[11px] font-black uppercase tracking-[0.18em] text-[#08080A] shadow-[0_14px_40px_-14px_rgba(212,175,55,0.8)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto"
               >
                 Shop Christmas Combos
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -151,24 +150,13 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#08080A]/40 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3E5AB] backdrop-blur-sm transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] border border-[#D4AF37]/35 bg-[#08080A]/40 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3E5AB] backdrop-blur-sm transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 sm:w-auto"
               >
-                <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                <MessageCircle className="h-4 w-4 text-[#7D9B84]" />
                 Ask a shade advisor
               </a>
             </motion.div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-[#F3E5AB]/55 lg:justify-start">
-              <span className="inline-flex items-center gap-1.5">
-                <Truck className="h-3.5 w-3.5 text-[#D4AF37]" /> Nationwide delivery {rand(CHRISTMAS_DELIVERY_FEE)}
-              </span>
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
-                <Gift className="h-3.5 w-3.5 text-[#D4AF37]" /> Gift-ready packaging
-              </span>
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
-                <Check className="h-3.5 w-3.5 text-[#D4AF37]" /> Secure Payfast checkout
-              </span>
-            </div>
           </div>
         </div>
       </section>

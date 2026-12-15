@@ -1,6 +1,6 @@
 // File: src/components/christmas/ChristmasComboCard.tsx
 import React, { useMemo, useState } from 'react';
-import { Check, Gift, MessageCircle, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react';
+import { Check, MessageCircle, ShieldCheck, ShoppingBag } from 'lucide-react';
 import {
   ChristmasCombo,
   cld,
@@ -50,17 +50,16 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
         </div>
 
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F3E5AB] to-[#D4AF37] px-3 py-1.5 font-inter text-[9px] font-black uppercase tracking-[0.16em] text-[#08080A] shadow-lg">
-            <Sparkles className="h-3 w-3" />
+          <span className="inline-flex items-center rounded-[4px] bg-gradient-to-r from-[#F3E5AB] to-[#D4AF37] px-3 py-1.5 font-inter text-[9px] font-black uppercase tracking-[0.16em] text-[#08080A] shadow-lg">
             {combo.badge}
           </span>
-          <span className="rounded-full border border-[#D4AF37]/40 bg-[#08080A]/75 px-3 py-1.5 font-inter text-[9px] font-bold uppercase tracking-[0.14em] text-[#F3E5AB] backdrop-blur-md">
+          <span className="rounded-[4px] border border-[#D4AF37]/40 bg-[#08080A]/75 px-3 py-1.5 font-inter text-[9px] font-bold uppercase tracking-[0.14em] text-[#F3E5AB] backdrop-blur-md">
             Save {rand(combo.save)}
           </span>
         </div>
 
         {combo.freeGift && (
-          <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2.5 rounded-2xl border border-[#D4AF37]/45 bg-[#08080A]/80 p-2.5 backdrop-blur-md">
+          <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2.5 rounded-[6px] border border-[#D4AF37]/45 bg-[#08080A]/80 p-2.5 backdrop-blur-md">
             <img
               src={cld(combo.freeGift.image, 'q_auto,f_auto,w_140')}
               alt={combo.freeGift.label}
@@ -82,10 +81,7 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
 
       {/* Details */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="font-inter text-[9px] uppercase tracking-[0.24em] text-[#D4AF37]/70">
-          Christmas Combo
-        </p>
-        <h3 className="mt-1.5 min-h-[3.6rem] font-serif text-[1.55rem] font-semibold leading-tight text-[#F3E5AB]">
+        <h3 className="font-serif text-[1.55rem] font-semibold leading-tight text-[#F3E5AB]">
           {combo.name}
         </h3>
         <p className="mt-2 font-inter text-xs leading-relaxed text-[#F3E5AB]/60">
@@ -104,16 +100,21 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
           <ShieldCheck className="h-3.5 w-3.5" /> You save {rand(combo.save)}
         </p>
 
-        <ul className="mt-5 space-y-2.5 border-t border-[#D4AF37]/15 pt-5">
-          {combo.includes.map((line) => (
-            <li key={line} className="flex items-start gap-2.5">
-              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
-              <span className="font-inter text-[11px] leading-relaxed text-[#F3E5AB]/75">
+        <div className="mt-6 border-t border-[rgba(255,255,255,0.08)]">
+          <p className="pt-4 font-inter text-[9px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]/80">
+            What&apos;s inside
+          </p>
+          <ul className="mt-1">
+            {combo.includes.map((line) => (
+              <li
+                key={line}
+                className="border-b border-[rgba(255,255,255,0.08)] py-2.5 font-inter text-[11px] leading-relaxed text-[#F3E5AB]/75"
+              >
                 {line}
-              </span>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="mt-5 space-y-3">
           {combo.selectors.map((selector) => (
@@ -125,7 +126,7 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
                 <select
                   value={selections[selector.key] || ''}
                   onChange={(event) => handleSelect(selector.key, event.target.value)}
-                  className="w-full appearance-none rounded-xl border border-[#D4AF37]/30 bg-[#0B0B0D] px-4 py-3 pr-10 font-inter text-xs text-[#F3E5AB] outline-none transition-colors focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40"
+                  className="w-full appearance-none rounded-[6px] border border-[#D4AF37]/30 bg-[#0B0B0D] px-4 py-3 pr-10 font-inter text-xs text-[#F3E5AB] outline-none transition-colors focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40"
                 >
                   <option value="" disabled>
                     {selector.placeholder || 'Choose an option'}
@@ -162,9 +163,9 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/45 bg-[#25D366]/10 px-4 py-3 font-inter text-[10px] font-black uppercase tracking-[0.16em] text-[#25D366] transition-colors hover:bg-[#25D366]/20"
+              className="flex w-full items-center justify-center gap-2 rounded-[6px] border border-[#D4AF37]/40 bg-[#121215] px-4 py-3 font-inter text-[10px] font-black uppercase tracking-[0.16em] text-[#F3E5AB] transition-colors hover:bg-[#D4AF37]/10"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4 text-[#7D9B84]" />
               Ask a shade advisor
             </a>
             <p className="mt-1.5 font-inter text-[9px] leading-snug text-[#F3E5AB]/35">
@@ -181,7 +182,7 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
             disabled={!isComplete}
             aria-disabled={!isComplete}
             data-analytics-id={`xmas-add-${combo.id}`}
-            className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-inter text-[11px] font-black uppercase tracking-[0.16em] transition-all ${
+            className={`flex w-full items-center justify-center gap-2 rounded-[6px] px-5 py-3.5 font-inter text-[11px] font-black uppercase tracking-[0.16em] transition-all ${
               isComplete
                 ? justAdded
                   ? 'bg-emerald-400 text-[#08080A]'
@@ -199,9 +200,6 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
               </>
             )}
           </button>
-          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center font-inter text-[9px] uppercase tracking-[0.14em] text-[#F3E5AB]/35">
-            <Gift className="h-3 w-3" /> Gift-ready Black &amp; Gold packaging
-          </p>
         </div>
       </div>
     </article>

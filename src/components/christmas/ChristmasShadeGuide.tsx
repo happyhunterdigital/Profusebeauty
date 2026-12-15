@@ -37,7 +37,7 @@ export default function ChristmasShadeGuide() {
             The Shade Guide
           </span>
           <h2 className="mt-3 font-serif text-[clamp(1.9rem,4.6vw,3rem)] font-semibold leading-tight text-[#F3E5AB]">
-            Find your shade. <span className="italic text-[#D4AF37]">Without the guesswork.</span>
+            Find your shade. Without the guesswork.
           </h2>
           <p className="mt-4 font-inter text-sm leading-relaxed text-[#F3E5AB]/60">
             Live virtual try-on is paused for the holidays, so we mapped our golden undertones by
@@ -67,9 +67,9 @@ export default function ChristmasShadeGuide() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 font-inter text-[11px] font-black uppercase tracking-[0.16em] text-[#04150b] shadow-[0_14px_40px_-16px_rgba(37,211,102,0.8)] transition-transform hover:-translate-y-0.5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] border border-[#D4AF37]/45 bg-[#121215] px-7 py-3.5 font-inter text-[11px] font-black uppercase tracking-[0.16em] text-[#F3E5AB] transition-colors hover:bg-[#D4AF37]/10 sm:w-auto"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4 text-[#7D9B84]" />
             Ask a shade advisor
             <ArrowUpRight className="h-4 w-4" />
           </a>
