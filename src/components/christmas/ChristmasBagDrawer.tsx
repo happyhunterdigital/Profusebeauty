@@ -290,9 +290,11 @@ export default function ChristmasBagDrawer({
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <p className="mt-1 font-inter text-[9px] leading-relaxed text-[#D4AF37]/80">
-                          {selectionText(line)}
-                        </p>
+                        {selectionText(line) && (
+                          <p className="mt-1 font-inter text-[9px] leading-relaxed text-[#D4AF37]/80">
+                            {selectionText(line)}
+                          </p>
+                        )}
                         <div className="mt-2 flex items-center justify-between">
                           <div className="flex items-center gap-2 rounded-lg border border-[#D4AF37]/20 px-1.5 py-1">
                             <button

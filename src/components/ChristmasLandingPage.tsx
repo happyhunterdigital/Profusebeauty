@@ -84,21 +84,28 @@ const FAQS = [
 ];
 
 /**
- * Bags saved while the Festive Colour Edit still had a highlighter tone picker
- * carry a tone selection. The picker has been removed, so strip it and merge
- * any lines that now collapse onto the same key.
+ * Bags saved while the combo cards still had shade and tone dropdowns carry
+ * those selections. The dropdowns have been removed in favour of the shade
+ * advisor, so strip every saved selection and merge any lines that now
+ * collapse onto the same key.
  */
+const REMOVED_SELECTOR_KEYS = ['foundation', 'foundationOne', 'foundationTwo', 'highlighter'];
+
 const normaliseStoredBag = (lines: ChristmasBagLine[]): ChristmasBagLine[] => {
   const merged = new Map<string, ChristmasBagLine>();
   for (const line of lines) {
-    let normalised = line;
-    if (line.comboId === 'xmas-colour-edit') {
-      const selections = { ...line.selections };
-      const selectorLabels = { ...line.selectorLabels };
-      delete selections.highlighter;
-      delete selectorLabels.highlighter;
-      normalised = { ...line, key: line.comboId, selections, selectorLabels };
+    const selections = { ...line.selections };
+    const selectorLabels = { ...line.selectorLabels };
+    for (const key of REMOVED_SELECTOR_KEYS) {
+      delete selections[key];
+      delete selectorLabels[key];
     }
+    const normalised: ChristmasBagLine = {
+      ...line,
+      key: line.comboId,
+      selections,
+      selectorLabels,
+    };
     const existing = merged.get(normalised.key);
     merged.set(
       normalised.key,
@@ -487,7 +494,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
                 {
                   step: '01',
                   title: 'Pick your combo',
-                  note: 'Choose the trio, the duo or the colour edit, then pick your foundation shade where needed.',
+                  note: 'Choose the trio, the duo or the colour edit, then chat to a shade advisor if you need help.',
                 },
                 {
                   step: '02',

@@ -158,7 +158,7 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
           <div className="mt-4">
             <a
               href={whatsappLink(
-                "Hi Profuse Beauty! I'm shopping The Festive Colour Edit and I'd love help choosing the right highlighter tone. Could you advise me?",
+                `Hi Profuse Beauty! I'm shopping ${combo.name} and I'd love a shade match. Could you advise me?`,
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -168,8 +168,8 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
               Ask a shade advisor
             </a>
             <p className="mt-1.5 font-inter text-[9px] leading-snug text-[#F3E5AB]/35">
-              Not sure about the highlighter tone? Chat to us first. You can still add the combo
-              straight away.
+              Not sure about your shade? Chat to us first. You can still add the combo straight
+              away.
             </p>
           </div>
         )}

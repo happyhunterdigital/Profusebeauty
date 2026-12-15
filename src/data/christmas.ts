@@ -104,15 +104,8 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
       '1x Waterproof Makeup Remover: melts off long-wear makeup',
       'FREE duo-fibre foundation brush: professional-grade softness',
     ],
-    selectors: [
-      {
-        key: 'foundation',
-        label: 'Choose your foundation shade',
-        options: FOUNDATION_SHADE_OPTIONS,
-        placeholder: 'Choose a shade',
-        helper: 'Not sure? Our Shade Advisor will match you on WhatsApp.',
-      },
-    ],
+    selectors: [],
+    showShadeAdvisorButton: true,
     freeGift: {
       label: 'FREE duo-fibre brush',
       image:
@@ -133,24 +126,11 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     imageAlt: 'Two Profuse Beauty HD Liquid Foundation bottles on a black and gold pedestal',
     includes: [
       '2x HD Liquid Foundation 30ml: full coverage, matte finish',
-      'Two independent shade picks: one for you, one to gift',
+      'Two shades matched with you by our shade advisor: one to keep, one to gift',
       'Perfect for mixing your own highlight and contour shades',
     ],
-    selectors: [
-      {
-        key: 'foundationOne',
-        label: 'First bottle shade',
-        options: FOUNDATION_SHADE_OPTIONS,
-        placeholder: 'Choose first shade',
-      },
-      {
-        key: 'foundationTwo',
-        label: 'Second bottle shade',
-        options: FOUNDATION_SHADE_OPTIONS,
-        placeholder: 'Choose second shade',
-        helper: 'Tip: pick one shade lighter to highlight, one deeper to contour.',
-      },
-    ],
+    selectors: [],
+    showShadeAdvisorButton: true,
   },
   {
     id: 'xmas-colour-edit',
