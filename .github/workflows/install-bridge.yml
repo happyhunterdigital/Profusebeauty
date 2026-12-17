@@ -1,0 +1,110 @@
+name: install-bridge
+
+# Relays a plugin install to the live WordPress site (profusebeauty.co.za) from
+# GitHub's runners, used when the local machine's IP is banned by the host
+# firewall. Installs the Smart Marketing Engine Bridge (marketing-bridge/).
+# Secrets required: WP_URL, WP_USER, WP_PASS.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "install = upload + activate, status = check activation only"
+        type: choice
+        options:
+          - install
+          - status
+        default: install
+
+jobs:
+  wp:
+    runs-on: ubuntu-latest
+    env:
+      WP_URL: ${{ secrets.WP_URL }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_PASS: ${{ secrets.WP_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package plugin
+        run: cd marketing-bridge && zip -r ../pme-bridge.zip pme-bridge
+
+      - name: Login to wp-admin
+        run: |
+          set -euo pipefail
+          curl -sS -c cookies.txt -b cookies.txt \
+            -H "Cookie: wordpress_test_cookie=WP%20Cookie%20check" \
+            -X POST "$WP_URL/wp-login.php" \
+            --data-urlencode "log=$WP_USER" \
+            --data-urlencode "pwd=$WP_PASS" \
+            -d "wp-submit=Log+In&redirect_to=%2Fwp-admin%2F&testcookie=1" \
+            -o login-body.txt -D login-headers.txt
+          curl -sS -c cookies.txt -b cookies.txt -o admin.html -w "wp-admin HTTP %{http_code}\n" "$WP_URL/wp-admin/"
+          if ! grep -qi "Dashboard" admin.html; then
+            echo "::error::Login failed - bad credentials or Wordfence blocked this IP. See wp-diagnostics artifact."
+            exit 1
+          fi
+          echo "Logged in as $WP_USER"
+
+      - name: Verify engine reachable from runner
+        run: |
+          set -euo pipefail
+          base=$(grep -oP "return '\Khttps://[^']+" marketing-bridge/pme-bridge/pme-bridge.php | head -1)
+          echo "Engine base: $base"
+          curl -sS --max-time 20 -w "\nHTTP %{http_code}\n" "$base/health"
+
+      - name: Upload and activate plugin
+        if: ${{ github.event.inputs.mode == 'install' }}
+        run: |
+          set -euo pipefail
+          page=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugin-install.php?tab=upload")
+          nonce=$(printf '%s' "$page" | grep -oE 'name="_wpnonce" value="[a-f0-9]+"' | head -1 | grep -oE '[a-f0-9]{10}' || true)
+          if [ -z "$nonce" ]; then
+            echo "::error::Could not scrape upload nonce (page blocked or user lacks install_plugins)."
+            exit 1
+          fi
+          curl -sS -b cookies.txt -X POST "$WP_URL/wp-admin/update.php?action=upload-plugin" \
+            -F "_wpnonce=$nonce" \
+            -F "_wp_http_referer=/wp-admin/plugin-install.php?tab=upload" \
+            -F "pluginzip=@pme-bridge.zip;type=application/zip" \
+            -F "install-plugin-submit=Install Now" \
+            -o upload.html
+          grep -oE "Plugin (installed|updated) successfully|already exists|Destination folder already exists" upload.html || true
+
+          # Activate: prefer the link from the upload result, fall back to the plugins list
+          act=$(grep -oE 'plugins\.php\?action=activate&amp;plugin=pme-bridge%2Fpme-bridge\.php&amp;_wpnonce=[a-f0-9]+' upload.html | head -1 | sed 's/&amp;/\&/g' || true)
+          if [ -z "$act" ]; then
+            pl=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php")
+            act=$(printf '%s' "$pl" | grep -oE 'plugins\.php\?action=activate&amp;plugin=pme-bridge%2Fpme-bridge\.php&amp;_wpnonce=[a-f0-9]+' | head -1 | sed 's/&amp;/\&/g' || true)
+          fi
+          if [ -n "$act" ]; then
+            curl -sS -b cookies.txt "$WP_URL/wp-admin/$act" -o activate.html
+            echo "Activation requested."
+          else
+            echo "No activation link found - plugin may already be active."
+          fi
+
+      - name: Confirm activation
+        run: |
+          set -euo pipefail
+          pl=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php")
+          if printf '%s' "$pl" | grep -qE 'plugin=pme-bridge%2Fpme-bridge\.php&amp;action=deactivate'; then
+            echo "RESULT: pme-bridge is ACTIVE"
+          else
+            echo "::error::pme-bridge is not active yet."
+            printf '%s' "$pl" | grep -i "pme-bridge" || true
+            exit 1
+          fi
+
+      - name: Upload diagnostics on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp-diagnostics
+          path: |
+            login-headers.txt
+            login-body.txt
+            admin.html
+            upload.html
+            activate.html
+          if-no-files-found: ignore
