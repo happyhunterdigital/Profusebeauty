@@ -17,3 +17,8 @@ functions/lib/
 
 # Firebase CLI deploy cache
 .firebase/
+
+# Private migration exports (customer/affiliate PII) and SQL dumps
+migration/private/
+*.sql
+*.sql.gz
