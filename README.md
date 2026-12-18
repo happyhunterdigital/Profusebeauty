@@ -104,9 +104,36 @@ cd functions && npm run build && cd ..
 firebase deploy --only functions,hosting
 ```
 
+## WordPress migration
+
+The public WordPress/WooCommerce storefront was crawled into `migration/` and
+imported into Firestore:
+
+```bash
+npm run migrate:wordpress   # crawl public sitemaps -> migration/*.json
+# then, with an access token:
+$env:GCLOUD_TOKEN = (gcloud auth print-access-token)
+npm run import:wordpress -- --dry-run
+npm run import:wordpress
+```
+
+Result of the first run:
+
+- 60 WordPress products reconciled → 10 existing products enriched, 48 created
+- 88 products total, every one with an SEO title + description
+- 10 CMS pages (about, contact, workshop, affiliate, legal policies)
+- 1 blog post and 3 imported testimonials
+
+Private WordPress data (affiliates, orders, customers, WP users) is not
+reachable from the public site. It needs a database export or admin access
+from the store owner before it can be migrated.
+
 ### Notes
 
 - Prices are ZAR and VAT-inclusive; the VAT rate is editable in Analytics → Taxes.
+- Product photography imported from WordPress still points at
+  `profusebeauty.co.za/wp-content/uploads`; move it to Firebase Storage before
+  the WordPress site is retired.
 - Affiliate accounts still use referral codes rather than Firebase Auth. Bank
   details should move behind an authenticated function before launch.
 - No third-party analytics or tracking scripts are added by the CMS; the popup
