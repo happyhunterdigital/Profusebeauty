@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function pme_baked_base_url() {
-	return 'https://c2f1c39787987be7-165-165-108-84.serveousercontent.com';
+	return 'https://60b54ae2f97d3f25-165-165-108-84.serveousercontent.com';
 }
 
 function pme_baked_site_key() {
