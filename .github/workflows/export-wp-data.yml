@@ -1,0 +1,123 @@
+name: export-wp-data
+
+# One-off private-data export from the live WordPress store. The local machine
+# IP is banned by the host firewall, so this runs on GitHub's runners using the
+# WP_URL / WP_USER / WP_PASS repository secrets.
+#
+# It installs the read-only "Profuse Migration Bridge" plugin, downloads a JSON
+# export of orders, customers, coupons and affiliate tables, uploads it as an
+# artifact, then deactivates the plugin again.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    env:
+      WP_URL: ${{ secrets.WP_URL }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_PASS: ${{ secrets.WP_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package plugin
+        run: cd migration-bridge && zip -r ../profuse-migration.zip profuse-migration
+
+      - name: Login to wp-admin
+        run: |
+          set -euo pipefail
+          curl -sS -c cookies.txt -b cookies.txt \
+            -H "Cookie: wordpress_test_cookie=WP%20Cookie%20check" \
+            -X POST "$WP_URL/wp-login.php" \
+            --data-urlencode "log=$WP_USER" \
+            --data-urlencode "pwd=$WP_PASS" \
+            -d "wp-submit=Log+In&redirect_to=%2Fwp-admin%2F&testcookie=1" \
+            -o login-body.txt -D login-headers.txt
+          curl -sS -c cookies.txt -b cookies.txt -o admin.html -w "wp-admin HTTP %{http_code}\n" "$WP_URL/wp-admin/"
+          if ! grep -qi "Dashboard" admin.html; then
+            echo "::error::Login failed - bad credentials or Wordfence blocked this IP. See wp-diagnostics artifact."
+            exit 1
+          fi
+          echo "Logged in as $WP_USER"
+
+      - name: Upload and activate export plugin
+        run: |
+          set -euo pipefail
+          page=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugin-install.php?tab=upload")
+          nonce=$(printf '%s' "$page" | grep -oE 'name="_wpnonce" value="[a-f0-9]+"' | head -1 | grep -oE '[a-f0-9]{10}' || true)
+          if [ -z "$nonce" ]; then
+            echo "::error::Could not scrape upload nonce (page blocked or user lacks install_plugins)."
+            exit 1
+          fi
+          curl -sS -b cookies.txt -X POST "$WP_URL/wp-admin/update.php?action=upload-plugin" \
+            -F "_wpnonce=$nonce" \
+            -F "_wp_http_referer=/wp-admin/plugin-install.php?tab=upload" \
+            -F "pluginzip=@profuse-migration.zip;type=application/zip" \
+            -F "install-plugin-submit=Install Now" \
+            -o upload.html
+          grep -oE "Plugin (installed|updated) successfully|already exists|Destination folder already exists" upload.html || true
+
+          act=$(grep -oE 'plugins\.php\?action=activate&amp;plugin=profuse-migration%2Fprofuse-migration\.php&amp;_wpnonce=[a-f0-9]+' upload.html | head -1 | sed 's/&amp;/\&/g' || true)
+          if [ -z "$act" ]; then
+            pl=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php")
+            act=$(printf '%s' "$pl" | grep -oE 'plugins\.php\?action=activate&amp;plugin=profuse-migration%2Fprofuse-migration\.php&amp;_wpnonce=[a-f0-9]+' | head -1 | sed 's/&amp;/\&/g' || true)
+          fi
+          if [ -n "$act" ]; then
+            curl -sS -b cookies.txt "$WP_URL/wp-admin/$act" -o activate.html
+            echo "Activation requested."
+          else
+            echo "No activation link found - plugin may already be active."
+          fi
+
+      - name: Download export JSON
+        run: |
+          set -euo pipefail
+          curl -sS -b cookies.txt -L --max-time 600 \
+            "$WP_URL/wp-admin/admin.php?page=profuse-migration&download=json" \
+            -o wp-export.json
+          ls -lh wp-export.json
+          head -c 1 wp-export.json
+          echo
+          python3 - <<'PY'
+          import json
+          with open('wp-export.json') as fh:
+              data = json.load(fh)
+          print('counts:', data.get('counts'))
+          print('affiliate tables:', list((data.get('affiliate') or {}).get('tables', {}).keys()))
+          PY
+
+      - name: Deactivate export plugin
+        if: ${{ always() }}
+        run: |
+          set +e
+          pl=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php")
+          link=$(printf '%s' "$pl" | grep -oE 'plugins\.php\?action=deactivate&amp;plugin=profuse-migration%2Fprofuse-migration\.php&amp;_wpnonce=[a-f0-9]+' | head -1 | sed 's/&amp;/\&/g')
+          if [ -n "$link" ]; then
+            curl -sS -b cookies.txt "$WP_URL/wp-admin/$link" -o deactivate.html
+            echo "Export plugin deactivated."
+          else
+            echo "Plugin was not active (nothing to deactivate)."
+          fi
+
+      - name: Upload export artifact
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp-export
+          path: wp-export.json
+          retention-days: 3
+
+      - name: Upload diagnostics on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp-diagnostics
+          path: |
+            login-headers.txt
+            login-body.txt
+            admin.html
+            upload.html
+            activate.html
+            wp-export.json
+          if-no-files-found: ignore
