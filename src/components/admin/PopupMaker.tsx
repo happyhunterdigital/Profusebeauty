@@ -206,9 +206,92 @@ export default function PopupMaker() {
                   <Input value={editing.ctaUrl || ''} onChange={(e) => setEditing({ ...editing, ctaUrl: e.target.value })} />
                 </Field>
               </div>
+              <Field label="Template">
+                <Select
+                  value={editing.template || 'default'}
+                  onChange={(e) => setEditing({ ...editing, template: e.target.value as CmsPopup['template'] })}
+                >
+                  <option value="default">Default (theme)</option>
+                  <option value="christmas-edit">The Christmas Edit</option>
+                </Select>
+              </Field>
               <Field label="Image URL (optional)">
                 <Input value={editing.imageUrl || ''} onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })} />
               </Field>
+
+              {editing.template === 'christmas-edit' && (
+                <div className="space-y-3 rounded-md border border-[#D4AF37]/30 bg-[#D4AF37]/5 p-3">
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#8a6d0b]">Christmas Edit extras</div>
+                  <Field label="Logo URL">
+                    <Input value={editing.logoUrl || ''} onChange={(e) => setEditing({ ...editing, logoUrl: e.target.value })} />
+                  </Field>
+                  <Field label="Fine print">
+                    <Input value={editing.note || ''} onChange={(e) => setEditing({ ...editing, note: e.target.value })} />
+                  </Field>
+                  <div>
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Offer lines</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEditing({
+                            ...editing,
+                            items: [...(editing.items || []), { name: '', was: '', price: '' }],
+                          })
+                        }
+                        className="text-[10px] font-bold uppercase tracking-wider text-[#8a6d0b] hover:underline"
+                      >
+                        + Add line
+                      </button>
+                    </div>
+                    <div className="space-y-2">
+                      {(editing.items || []).map((item, index) => (
+                        <div key={index} className="grid grid-cols-[1fr_1fr_74px_28px] gap-1.5">
+                          <Input
+                            value={item.name}
+                            placeholder="Product"
+                            onChange={(e) =>
+                              setEditing({
+                                ...editing,
+                                items: (editing.items || []).map((entry, i) => (i === index ? { ...entry, name: e.target.value } : entry)),
+                              })
+                            }
+                          />
+                          <Input
+                            value={item.was || ''}
+                            placeholder="was R700"
+                            onChange={(e) =>
+                              setEditing({
+                                ...editing,
+                                items: (editing.items || []).map((entry, i) => (i === index ? { ...entry, was: e.target.value } : entry)),
+                              })
+                            }
+                          />
+                          <Input
+                            value={item.price}
+                            placeholder="R550"
+                            onChange={(e) =>
+                              setEditing({
+                                ...editing,
+                                items: (editing.items || []).map((entry, i) => (i === index ? { ...entry, price: e.target.value } : entry)),
+                              })
+                            }
+                          />
+                          <IconBtn
+                            tone="danger"
+                            title="Remove line"
+                            onClick={() =>
+                              setEditing({ ...editing, items: (editing.items || []).filter((_, i) => i !== index) })
+                            }
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </IconBtn>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="space-y-4">
@@ -243,6 +326,7 @@ export default function PopupMaker() {
                 <Select value={editing.frequency || 'once-session'} onChange={(e) => setEditing({ ...editing, frequency: e.target.value as CmsPopup['frequency'] })}>
                   <option value="once-session">Once per session</option>
                   <option value="once-day">Once per day</option>
+                  <option value="once-week">Once per week</option>
                   <option value="always">Every page view</option>
                 </Select>
               </Field>
@@ -260,15 +344,39 @@ export default function PopupMaker() {
                   <Badge tone="gold">{POPUP_THEMES[editing.theme || 'minimal'].label}</Badge>
                 </div>
                 <div className="rounded-lg bg-zinc-900/90 p-4">
-                  <div className={`relative mx-auto max-w-sm rounded-lg p-5 ${POPUP_THEMES[editing.theme || 'minimal'].wrapper}`}>
-                    <span className="absolute right-3 top-2 text-xs opacity-50"><X className="h-3.5 w-3.5" /></span>
-                    {editing.imageUrl && <img src={editing.imageUrl} alt="" className="mb-3 h-24 w-full rounded object-cover" />}
-                    <h4 className={`text-lg leading-snug ${POPUP_THEMES[editing.theme || 'minimal'].headline}`}>{editing.headline || 'Your headline'}</h4>
-                    <p className={`mt-1 text-xs ${POPUP_THEMES[editing.theme || 'minimal'].body}`}>{editing.body || 'Supporting copy goes here.'}</p>
-                    <span className={`mt-3 inline-block rounded px-3 py-1.5 text-[11px] font-bold ${POPUP_THEMES[editing.theme || 'minimal'].button}`}>
-                      {editing.ctaLabel || 'Shop now'}
-                    </span>
-                  </div>
+                  {editing.template === 'christmas-edit' ? (
+                    <div className="mx-auto max-w-sm rounded-md border border-[#D4AF37]/40 bg-[#08080A] p-5 text-center text-[#F3E5AB]">
+                      {editing.imageUrl && <img src={editing.imageUrl} alt="" className="mb-3 h-24 w-full rounded object-cover" />}
+                      {editing.logoUrl && <img src={editing.logoUrl} alt="" className="mx-auto mb-3 h-10 object-contain" />}
+                      <h4 className="text-sm uppercase tracking-[0.12em] text-[#D4AF37]">{editing.headline || 'The Christmas Edit'}</h4>
+                      <p className="mt-1 text-[11px] text-[#F3E5AB]/60">{editing.body}</p>
+                      <ul className="mt-3 space-y-1 text-left">
+                        {(editing.items || []).map((item, index) => (
+                          <li key={index} className="flex items-center justify-between border-t border-white/10 py-1 text-[10px]">
+                            <span>
+                              <span className="block">{item.name}</span>
+                              <span className="text-[#F3E5AB]/50">{item.was}</span>
+                            </span>
+                            <span className="text-[#D4AF37]">{item.price}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-3 rounded bg-[#D4AF37] py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
+                        {editing.ctaLabel || 'Shop now'}
+                      </div>
+                      {editing.note && <p className="mt-2 text-[9px] text-[#F3E5AB]/40">{editing.note}</p>}
+                    </div>
+                  ) : (
+                    <div className={`relative mx-auto max-w-sm rounded-lg p-5 ${POPUP_THEMES[editing.theme || 'minimal'].wrapper}`}>
+                      <span className="absolute right-3 top-2 text-xs opacity-50"><X className="h-3.5 w-3.5" /></span>
+                      {editing.imageUrl && <img src={editing.imageUrl} alt="" className="mb-3 h-24 w-full rounded object-cover" />}
+                      <h4 className={`text-lg leading-snug ${POPUP_THEMES[editing.theme || 'minimal'].headline}`}>{editing.headline || 'Your headline'}</h4>
+                      <p className={`mt-1 text-xs ${POPUP_THEMES[editing.theme || 'minimal'].body}`}>{editing.body || 'Supporting copy goes here.'}</p>
+                      <span className={`mt-3 inline-block rounded px-3 py-1.5 text-[11px] font-bold ${POPUP_THEMES[editing.theme || 'minimal'].button}`}>
+                        {editing.ctaLabel || 'Shop now'}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

@@ -111,18 +111,29 @@ export interface CmsPage {
 
 export type PopupTheme = 'midnight-gold' | 'ivory-editorial' | 'blush' | 'minimal';
 export type PopupTrigger = 'on-load' | 'delay' | 'exit-intent' | 'scroll';
-export type PopupFrequency = 'once-session' | 'once-day' | 'always';
+export type PopupFrequency = 'once-session' | 'once-day' | 'once-week' | 'always';
+export type PopupTemplate = 'default' | 'christmas-edit';
+
+export interface PopupProductLine {
+  name: string;
+  was?: string;
+  price: string;
+}
 
 export interface CmsPopup {
   id: string;
   name: string;
   status: ActiveStatus;
+  template?: PopupTemplate;
   theme: PopupTheme;
   headline: string;
   body: string;
   ctaLabel: string;
   ctaUrl: string;
   imageUrl?: string;
+  logoUrl?: string;
+  note?: string;
+  items?: PopupProductLine[];
   trigger: PopupTrigger;
   delaySeconds?: number;
   scrollPercent?: number;

@@ -145,10 +145,20 @@ export function parseDump(sql: string, wanted: Set<string>): Map<string, DumpTab
 export function unserializePhp(raw: SqlValue): unknown {
   if (typeof raw !== 'string' || !raw) return raw;
   let index = 0;
+  // PHP counts string length in UTF-8 bytes, while JS indexes UTF-16 code
+  // units. Consume exactly `length` bytes so emoji / accented text can't drift
+  // the parser out of sync.
   function read(length: number): string {
-    const value = raw.slice(index, index + length);
-    index += length;
-    return value;
+    let out = '';
+    let bytes = 0;
+    while (bytes < length && index < raw.length) {
+      const codePoint = raw.codePointAt(index)!;
+      const piece = codePoint > 0xffff ? raw.slice(index, index + 2) : raw[index];
+      out += piece;
+      bytes += Buffer.byteLength(piece, 'utf8');
+      index += piece.length;
+    }
+    return out;
   }
   function parse(): unknown {
     const type = raw[index];
@@ -178,10 +188,11 @@ export function unserializePhp(raw: SqlValue): unknown {
       return value;
     }
     if (type === 's') {
-      index += 1;
-      const colon = raw.indexOf(':', index);
-      const length = Number(raw.slice(index, colon));
-      index = colon + 1;
+      index += 1; // skip ':'
+      const secondColon = raw.indexOf(':', index);
+      const length = Number(raw.slice(index, secondColon));
+      index = secondColon + 1;
+      if (raw[index] === '"') index += 1; // opening quote
       const value = read(length);
       index += 2; // closing ";
       return value;
@@ -190,7 +201,7 @@ export function unserializePhp(raw: SqlValue): unknown {
       index += 1;
       const colon = raw.indexOf(':', index);
       const count = Number(raw.slice(index, colon));
-      index = colon + 1; // {
+      index = colon + 2; // skip ":{"
       const out: Record<string, unknown> | unknown[] = {};
       const array: unknown[] = [];
       for (let n = 0; n < count; n += 1) {
