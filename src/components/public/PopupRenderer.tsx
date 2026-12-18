@@ -4,6 +4,7 @@ import { httpsCallable } from 'firebase/functions';
 import { functions } from '../../lib/firebase';
 import { useCollection } from '../../lib/cms/hooks';
 import { type CmsPopup, POPUP_THEMES } from '../../lib/cms/types';
+import ChristmasEditPopup from './ChristmasEditPopup';
 
 function seenKey(popup: CmsPopup): string {
   return `profuse_popup_${popup.frequency}_${popup.id}`;
@@ -14,6 +15,10 @@ function alreadySeen(popup: CmsPopup): boolean {
     if (popup.frequency === 'always') return false;
     if (popup.frequency === 'once-session') return sessionStorage.getItem(seenKey(popup)) === '1';
     const raw = localStorage.getItem(seenKey(popup));
+    if (popup.frequency === 'once-week') {
+      const seenAt = Number(raw);
+      return Number.isFinite(seenAt) && Date.now() - seenAt < 7 * 24 * 60 * 60 * 1000;
+    }
     return raw === new Date().toDateString();
   } catch {
     return false;
@@ -24,6 +29,7 @@ function markSeen(popup: CmsPopup): void {
   try {
     if (popup.frequency === 'once-session') sessionStorage.setItem(seenKey(popup), '1');
     else if (popup.frequency === 'once-day') localStorage.setItem(seenKey(popup), new Date().toDateString());
+    else if (popup.frequency === 'once-week') localStorage.setItem(seenKey(popup), String(Date.now()));
   } catch {
     /* storage can be unavailable in private modes */
   }
@@ -118,6 +124,9 @@ export default function PopupRenderer() {
   };
 
   if (!visible) return null;
+  if (visible.template === 'christmas-edit') {
+    return <ChristmasEditPopup popup={visible} onClose={close} />;
+  }
   const theme = POPUP_THEMES[visible.theme] || POPUP_THEMES.minimal;
 
   return (
