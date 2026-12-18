@@ -9,12 +9,17 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "install = upload + activate, status = check activation only"
+        description: "install = upload + activate, status = check activation only, inspect = list plugins only"
         type: choice
         options:
           - install
           - status
+          - inspect
         default: install
+      deactivate_plugins:
+        description: "Optional: comma-separated plugin slugs to deactivate (e.g. popup-maker/popup-maker.php)"
+        type: string
+        default: ""
 
 jobs:
   wp:
@@ -23,6 +28,7 @@ jobs:
       WP_URL: ${{ secrets.WP_URL }}
       WP_USER: ${{ secrets.WP_USER }}
       WP_PASS: ${{ secrets.WP_PASS }}
+      DEACTIVATE_PLUGINS: ${{ github.event.inputs.deactivate_plugins }}
     steps:
       - uses: actions/checkout@v4
 
@@ -46,7 +52,39 @@ jobs:
           fi
           echo "Logged in as $WP_USER"
 
+      - name: List active plugins
+        run: |
+          set -euo pipefail
+          curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php" -o plugins.html
+          echo "--- ACTIVE plugins ---"
+          perl -ne 'if (/data-plugin="([^"]+)"/ && /class="[^"]*active/) { print "$1\n" }' plugins.html || true
+          echo "--- popup-capable plugins (active or not) ---"
+          grep -oiE 'data-plugin="[^"]*(popup|optin|modal|newsletter|klaviyo|elementor|sumo|powr|mailmunch|brave|notification|discount|announce)[^"]*"' plugins.html | sort -u || true
+
+      - name: Deactivate requested plugins
+        if: ${{ github.event.inputs.deactivate_plugins != '' }}
+        run: |
+          set -euo pipefail
+          IFS=',' read -ra PLUGS <<< "$DEACTIVATE_PLUGINS"
+          for raw in "${PLUGS[@]}"; do
+            p=$(printf '%s' "$raw" | tr -d '[:space:]')
+            [ -z "$p" ] && continue
+            enc=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=''))" "$p")
+            page=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php")
+            link=$(printf '%s' "$page" | grep -oE "plugins\.php\?action=deactivate&amp;plugin=$enc&amp;_wpnonce=[a-f0-9]+" | head -1 | sed 's/&amp;/\&/g' || true)
+            if [ -n "$link" ]; then
+              curl -sS -b cookies.txt "$WP_URL/wp-admin/$link" -o deactivate.html
+              echo "Deactivation requested: $p"
+            else
+              echo "No deactivate link for $p (not active, or wrong slug)"
+            fi
+          done
+          curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php" -o plugins-after.html
+          echo "--- ACTIVE plugins after ---"
+          perl -ne 'if (/data-plugin="([^"]+)"/ && /class="[^"]*active/) { print "$1\n" }' plugins-after.html || true
+
       - name: Verify engine reachable from runner
+        if: ${{ github.event.inputs.mode != 'inspect' }}
         run: |
           set -euo pipefail
           base=$(grep -oP "return '\Khttps://[^']+" marketing-bridge/pme-bridge/pme-bridge.php | head -1)
@@ -85,6 +123,7 @@ jobs:
           fi
 
       - name: Confirm activation
+        if: ${{ github.event.inputs.mode != 'inspect' }}
         run: |
           set -euo pipefail
           pl=$(curl -sS -b cookies.txt "$WP_URL/wp-admin/plugins.php")
@@ -105,6 +144,9 @@ jobs:
             login-headers.txt
             login-body.txt
             admin.html
+            plugins.html
+            plugins-after.html
+            deactivate.html
             upload.html
             activate.html
           if-no-files-found: ignore
