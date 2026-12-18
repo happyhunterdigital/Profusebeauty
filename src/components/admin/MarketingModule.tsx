@@ -334,11 +334,11 @@ function GooglePanel({ settings }: { settings: CmsSettings | null }) {
           Testimonials → Google reviews.
         </p>
         <div className="mt-4 space-y-4">
-          <Field label="Business Profile location ID">
+          <Field label="Google Place ID" hint="Find it with the Place ID Finder in Google Maps Platform.">
             <Input
               value={merged.googleBusinessProfileId || ''}
               onChange={(e) => setForm({ ...form, googleBusinessProfileId: e.target.value })}
-              placeholder="locations/123456789"
+              placeholder="ChIJ…"
             />
           </Field>
           <Field label="Google site verification token">

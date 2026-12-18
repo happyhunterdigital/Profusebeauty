@@ -111,8 +111,8 @@ export default function SettingsModule() {
             <Field label="Merchant Center ID">
               <Input value={merged.googleMerchantId || ''} onChange={(e) => set({ googleMerchantId: e.target.value })} />
             </Field>
-            <Field label="Business Profile location ID">
-              <Input value={merged.googleBusinessProfileId || ''} onChange={(e) => set({ googleBusinessProfileId: e.target.value })} />
+            <Field label="Google Place ID" hint="Used by the reviews sync (Places API).">
+              <Input value={merged.googleBusinessProfileId || ''} onChange={(e) => set({ googleBusinessProfileId: e.target.value })} placeholder="ChIJ…" />
             </Field>
             <Field label="Site verification token">
               <Input value={merged.googleSiteVerification || ''} onChange={(e) => set({ googleSiteVerification: e.target.value })} />

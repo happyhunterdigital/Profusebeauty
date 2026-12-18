@@ -1,10 +1,14 @@
 import { HttpsError, onCall, onRequest } from "firebase-functions/v2/https";
+import { defineSecret } from "firebase-functions/params";
 import { getApps, initializeApp } from "firebase-admin/app";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import * as crypto from "crypto";
 
 if (!getApps().length) initializeApp();
 const db = getFirestore();
+
+/** Set with: firebase functions:secrets:set GOOGLE_PLACES_API_KEY */
+const googlePlacesApiKey = defineSecret("GOOGLE_PLACES_API_KEY");
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN || "https://profusebeauty.co.za";
 
@@ -27,18 +31,18 @@ function escapeXml(value: unknown): string {
  * Pulls Google Business Profile reviews through the Places API and caches
  * them in `google_reviews` for the storefront and the CMS.
  *
- * Required: GOOGLE_PLACES_API_KEY in Secret Manager / environment and the
- * location's Place ID in cms_settings/store.googleBusinessProfileId.
+ * Required: the GOOGLE_PLACES_API_KEY secret and the business's Google Place
+ * ID in cms_settings/store.googleBusinessProfileId.
  */
-export const syncGoogleReviews = onCall(async (request) => {
+export const syncGoogleReviews = onCall({ secrets: [googlePlacesApiKey] }, async (request) => {
   requireAdmin(request.auth ?? undefined);
 
   const settings = await db.collection("cms_settings").doc("store").get();
   const placeId = settings.data()?.googleBusinessProfileId as string | undefined;
-  const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+  const apiKey = googlePlacesApiKey.value();
 
   if (!placeId) {
-    throw new HttpsError("failed-precondition", "Add a Google Business Profile place ID in Settings first.");
+    throw new HttpsError("failed-precondition", "Add your Google Place ID in Settings first.");
   }
   if (!apiKey) {
     throw new HttpsError("failed-precondition", "GOOGLE_PLACES_API_KEY is not configured on the server.");

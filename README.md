@@ -71,8 +71,29 @@ admin account to read and write data.
 - `syncGoogleReviews` - pulls Business Profile reviews through the Places API.
 - `recordPopupEvent` - best-effort popup impression/click counters.
 
-Secrets / env: `GOOGLE_PLACES_API_KEY`, `SITE_ORIGIN` (defaults to
-`https://profusebeauty.co.za`).
+### Google Places API key (reviews sync)
+
+1. Open Google Cloud Console for the Firebase project (`profusebeauty-682fb`) →
+   **APIs & Services → Library**, search for **Places API (New)** and enable it.
+   Billing must be enabled on the project.
+2. **APIs & Services → Credentials → Create credentials → API key**.
+   Restrict the key to **Places API (New)** (API restrictions). A server key
+   does not need HTTP-referrer restrictions.
+3. Store it as a Firebase secret (never in `.env` or any `VITE_` variable):
+
+   ```bash
+   firebase functions:secrets:set GOOGLE_PLACES_API_KEY
+   ```
+
+   Paste the key when prompted. The function declares the secret, so it is
+   injected on the next functions deploy.
+4. In the CMS, open **Settings** (or **Marketing → Google**) and paste your
+   business's **Google Place ID** (Place ID Finder in Google Maps Platform).
+5. Deploy functions, then click **Sync now** under
+   **Testimonials → Google reviews**.
+
+Optional: set `SITE_ORIGIN` in `functions/.env` if the storefront domain
+changes (defaults to `https://profusebeauty.co.za`).
 
 ### Deploy
 
