@@ -10,7 +10,9 @@
     "reseed": "tsx scripts/reseedProducts.ts",
     "reseed:blog": "tsx scripts/reseedBlog.ts",
     "seed:cms": "tsx scripts/seedCms.ts",
-    "grant:admin": "tsx scripts/grantAdmin.ts"
+    "grant:admin": "tsx scripts/grantAdmin.ts",
+    "migrate:wordpress": "tsx scripts/migrateWordpress.ts",
+    "import:wordpress": "tsx scripts/importWordpress.ts"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.20",
