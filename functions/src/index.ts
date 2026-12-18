@@ -9,6 +9,9 @@ const db = getFirestore();
 // AI Beauty Assistant: see chatEndpoint.ts / knowledge.ts / deepseekService.ts
 export { beautyChat } from "./chatEndpoint";
 
+// Headless CMS endpoints: Google reviews sync, Merchant feed, popup analytics.
+export { syncGoogleReviews, googleMerchantFeed, recordPopupEvent } from "./cms";
+
 const PAYFAST_LIVE_URL = "https://www.payfast.co.za/eng/process";
 const PAYFAST_SANDBOX_URL = "https://sandbox.payfast.co.za/eng/process";
 

@@ -6,6 +6,7 @@ import { calculateCartTotals } from '../lib/discountEngine';
 import PayfastCheckout from './PayfastCheckout';
 import { Tag, X, Trash2, Truck, Store, Sparkles } from 'lucide-react';
 import { getActiveReferralCode } from '../lib/affiliateTracking';
+import type { BogoRule } from '../lib/cms/types';
 
 const SHIPPING_FEE = 120.00;
 
@@ -15,9 +16,10 @@ interface CartDrawerProps {
   cartItems: CartItem[];
   onUpdateQty: (key: string, delta: number) => void;
   onRemoveItem: (key: string) => void;
+  bogoRules?: BogoRule[];
 }
 
-export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQty, onRemoveItem }: CartDrawerProps) {
+export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQty, onRemoveItem, bogoRules = [] }: CartDrawerProps) {
   const [promoCode, setPromoCode] = useState('');
   const [appliedPromo, setAppliedPromo] = useState('');
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -36,7 +38,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQty, on
     bogoDiscount, 
     totalDiscount, 
     finalTotal 
-  } = calculateCartTotals(cartItems, appliedPromo);
+  } = calculateCartTotals(cartItems, appliedPromo, bogoRules);
 
   const shippingCost = fulfillment === 'delivery' ? SHIPPING_FEE : 0;
   const grandTotal = finalTotal + shippingCost;

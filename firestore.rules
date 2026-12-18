@@ -6,6 +6,10 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
     // Customer accounts
     match /users/{userId} {
       allow read, update: if request.auth != null && request.auth.uid == userId;
@@ -15,15 +19,126 @@ service cloud.firestore {
     // Public product catalog
     match /products/{productId} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.admin == true;
+      allow write: if isAdmin();
+    }
+
+    // Product variations (SKU level)
+    match /product_variations/{variationId} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     // Public blog / journal
     match /blog_posts/{postId} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.admin == true;
+      allow write: if isAdmin();
     }
 
+    // ─── Headless CMS content ────────────────────────────────────────────────
+    // Public queries must filter on the field used in the rule (status), which
+    // the storefront components do. Admins can read everything.
+
+    match /pages/{pageId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /popups/{popupId} {
+      allow read: if resource.data.status == 'active' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, delete: if isAdmin();
+      // Visitors may add exactly one like, nothing else may change.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes == resource.data.get('likes', 0) + 1
+      );
+    }
+
+    match /google_reviews/{reviewId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /media/{assetId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /combo_offers/{comboId} {
+      allow read: if resource.data.status == 'active' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /bogo_rules/{ruleId} {
+      allow read: if resource.data.status == 'active' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /coupons/{couponId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /email_campaigns/{campaignId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /cms_settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ─── Giveaways ──────────────────────────────────────────────────────────
+    match /giveaways/{giveawayId} {
+      allow read: if resource.data.status == 'live' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    function isValidGiveawayEntry() {
+      return request.resource.data.keys().hasAll(['giveawayId', 'name', 'email'])
+        && request.resource.data.keys().size() <= 8
+        && request.resource.data.giveawayId is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('.*@.*[.].*')
+        && request.resource.data.email.size() <= 120;
+    }
+
+    match /giveaway_entries/{entryId} {
+      allow create: if isValidGiveawayEntry();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ─── Affiliates ─────────────────────────────────────────────────────────
+    // NOTE: affiliate accounts currently use referral codes rather than
+    // Firebase Auth, matching the existing dashboard. Bank details should be
+    // moved behind an authenticated function before launch.
+    match /affiliates/{affiliateId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'code']);
+      allow update, delete: if isAdmin();
+    }
+
+    match /affiliate_clicks/{clickId} {
+      allow create: if true;
+      allow read: if isAdmin();
+    }
+
+    match /affiliate_sales/{saleId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /affiliate_payouts/{payoutId} {
+      allow create: if request.resource.data.status == 'requested';
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ─── Commerce ───────────────────────────────────────────────────────────
     // Secured order submissions
     match /orders/{orderId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;

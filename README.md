@@ -18,6 +18,81 @@ Browse the range and find your shade.
 
 ---
 
+## Content Studio (headless CMS)
+
+The storefront and the admin now share one Firebase project. The CMS lives at
+`/admin` and every module writes to Firestore, so the public site is a thin
+headless consumer of the same data.
+
+### Modules
+
+| Area | What it does |
+| --- | --- |
+| Overview | Live revenue, orders, catalogue, rating and operational queues. |
+| Products / Orders / Customers | Catalogue with drag-to-reorder, fulfilment status, customer lifetime value. |
+| Pages | Block-based page builder. Published pages render at `/{slug}`. |
+| Blog | Journal posts rendered at `/blog`. |
+| Media library | Firebase Storage uploads indexed in Firestore, folders, alt text, URL copy. |
+| Testimonials | Moderate quotes, publish/feature, visitor likes, Google reviews. |
+| Popup maker | Themes, CTA, triggers (delay, scroll, exit intent), page targeting, frequency. |
+| Email builder | Block-based campaigns, HTML preview, test sends through the Trigger Email extension. |
+| Marketing | Campaign overview, coupons, Google Merchant / Business Profile settings. |
+| BOGO offers | Buy X get Y free or a percentage off, scoped by product or category. |
+| Combo offers | Bundle builder with AJAX product search, variation support, drag order, automatic pricing. |
+| Giveaways | Prize draws, public entry form, random winner selection. |
+| Affiliates | Approvals, tiers, commission tracking and payout marking. |
+| Analytics | Overview, products, revenue, orders, variations, category, coupons, taxes, stock, settings. |
+| Settings | Store profile, VAT, shipping threshold, affiliate defaults, Google IDs. |
+
+### Collections
+
+`pages`, `popups`, `testimonials`, `google_reviews`, `media`, `combo_offers`,
+`bogo_rules`, `coupons`, `email_campaigns`, `giveaways`, `giveaway_entries`,
+`product_variations`, `affiliates`, `affiliate_sales`, `affiliate_payouts`,
+`cms_settings/store` plus the existing `products`, `blog_posts` and `orders`.
+
+### Admin access
+
+The CMS signs in with Firebase Auth and requires the `admin` custom claim:
+
+```bash
+npm run grant:admin -- owner@profusebeauty.co.za
+```
+
+(or directly: `admin.auth().setCustomUserClaims(uid, { admin: true })`)
+
+`npm run dev` shows a demo workspace button for local UI preview. It has no
+Firestore permissions against production rules; use the emulators or a real
+admin account to read and write data.
+
+### Cloud Functions
+
+- `googleMerchantFeed` - public RSS product feed for Google Merchant Center.
+- `syncGoogleReviews` - pulls Business Profile reviews through the Places API.
+- `recordPopupEvent` - best-effort popup impression/click counters.
+
+Secrets / env: `GOOGLE_PLACES_API_KEY`, `SITE_ORIGIN` (defaults to
+`https://profusebeauty.co.za`).
+
+### Deploy
+
+```bash
+npm run build
+firebase deploy --only firestore:rules,firestore:indexes,storage
+cd functions && npm run build && cd ..
+firebase deploy --only functions,hosting
+```
+
+### Notes
+
+- Prices are ZAR and VAT-inclusive; the VAT rate is editable in Analytics → Taxes.
+- Affiliate accounts still use referral codes rather than Firebase Auth. Bank
+  details should move behind an authenticated function before launch.
+- No third-party analytics or tracking scripts are added by the CMS; the popup
+  and like counters are first-party Firestore writes.
+
+---
+
 Built by **happyhunterdigital** - AI first digital marketing engineering.
 
 Website: https://happyhunterdigital.com | Email: motsumitl@happyhunterdigital.com | WhatsApp: +27 (0) 60 101 6673

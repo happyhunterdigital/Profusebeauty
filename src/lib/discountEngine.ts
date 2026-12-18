@@ -1,4 +1,6 @@
 import { CartItem } from '../types';
+import type { BogoRule } from './cms/types';
+import { applyBogoRules } from './cms/pricing';
 
 export interface DiscountResult {
   discountedCart: (CartItem & { 
@@ -20,25 +22,42 @@ const VALID_PROMOS: Record<string, number> = {
   'AFFILIATE20': 0.20, // 20% off
 };
 
-export function calculateCartTotals(cart: CartItem[], promoCode: string = ''): DiscountResult {
-  let subtotal = 0;
-  let bogoDiscount = 0;
+export function calculateCartTotals(
+  cart: CartItem[],
+  promoCode: string = '',
+  bogoRules: BogoRule[] = [],
+): DiscountResult {
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  // Process BOGO (Buy One Get One Free) for identical items
+  // BOGO: use the managed promotion rules when available, otherwise fall back
+  // to the legacy "every 2nd identical item is free" behaviour.
+  let bogoDiscount = 0;
+  if (bogoRules.length > 0) {
+    const result = applyBogoRules(
+      cart.map(item => ({
+        productId: item.id,
+        price: item.price,
+        qty: item.qty,
+        category: item.category,
+      })),
+      bogoRules,
+    );
+    bogoDiscount = Math.min(result.discount, subtotal);
+  } else {
+    cart.forEach(item => {
+      bogoDiscount += Math.floor(item.qty / 2) * item.price;
+    });
+  }
+
+  const discountFactor = subtotal > 0 ? (subtotal - bogoDiscount) / subtotal : 1;
   const discountedCart = cart.map(item => {
     const originalItemTotal = item.price * item.qty;
-    subtotal += originalItemTotal;
-
-    // BOGO Logic: Every 2nd identical item is free
-    const freeItems = Math.floor(item.qty / 2);
-    const itemBogoSavings = freeItems * item.price;
-    bogoDiscount += itemBogoSavings;
-
+    const discountedItemTotal = originalItemTotal * discountFactor;
     return {
       ...item,
       originalItemTotal,
-      discountedItemTotal: originalItemTotal - itemBogoSavings,
-      isBogoApplied: freeItems > 0
+      discountedItemTotal,
+      isBogoApplied: bogoDiscount > 0,
     };
   });
 
