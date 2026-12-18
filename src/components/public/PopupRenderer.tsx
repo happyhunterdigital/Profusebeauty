@@ -83,6 +83,19 @@ export default function PopupRenderer() {
       timer = window.setTimeout(fire, 400);
     } else if (candidate.trigger === 'delay') {
       timer = window.setTimeout(fire, Math.max(1, candidate.delaySeconds ?? 5) * 1000);
+      // Match the original Christmas popup: also open on exit intent.
+      const onLeave = (event: MouseEvent) => {
+        if (event.clientY <= 0) {
+          if (timer) window.clearTimeout(timer);
+          fire();
+          document.removeEventListener('mouseout', onLeave);
+        }
+      };
+      document.addEventListener('mouseout', onLeave);
+      return () => {
+        if (timer) window.clearTimeout(timer);
+        document.removeEventListener('mouseout', onLeave);
+      };
     } else if (candidate.trigger === 'scroll') {
       const onScroll = () => {
         const doc = document.documentElement;
