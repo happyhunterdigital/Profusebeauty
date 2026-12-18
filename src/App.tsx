@@ -137,7 +137,11 @@ export default function App() {
     () => new URLSearchParams(window.location.search).get('ref'),
   );
   const [isUserAuth, setIsUserAuth] = useState<boolean>(true); // Mock user logged in
-  const { items: bogoRules } = useCollection<BogoRule>('bogo_rules');
+  // Public visitors may only read active rules (see firestore.rules), so the
+  // query itself must filter on status rather than relying on client filtering.
+  const { items: bogoRules } = useCollection<BogoRule>('bogo_rules', undefined, 'desc', [
+    { field: 'status', op: '==', value: 'active' },
+  ]);
 
   useEffect(() => {
     try {
