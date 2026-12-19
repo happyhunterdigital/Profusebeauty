@@ -648,7 +648,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
                   </a>
                 </li>
                 <li className="inline-flex items-center gap-2">
-                  <Instagram className="h-3 w-3" /> @profusebeauty
+                  <Instagram className="h-3 w-3" /> @profusebeauty_rsa
                 </li>
               </ul>
             </div>

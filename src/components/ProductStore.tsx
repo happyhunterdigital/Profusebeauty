@@ -103,8 +103,12 @@ export default function ProductStore({
       const fetched: Product[] = [];
       snapshot.forEach(doc => fetched.push({ id: doc.id, ...doc.data() } as Product));
       if (fetched.length > 0) {
-        fetched.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
-        setProducts(fetched);
+        // Drafts and hidden products stay in the CMS but never reach shoppers.
+        const visible = fetched.filter(
+          (product) => (product.status ?? 'published') !== 'draft' && product.visibility !== 'Hidden',
+        );
+        visible.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+        setProducts(visible);
       }
     });
     return () => unsubscribe();
