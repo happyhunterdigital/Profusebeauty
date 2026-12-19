@@ -1,5 +1,6 @@
 // File: src/components/Header.tsx
 import React, { useState } from 'react';
+import { TRY_ON_LIVE_ENABLED } from '../lib/features';
 
 interface HeaderProps {
   isDarkMode: boolean;
@@ -127,12 +128,14 @@ export default function Header({
 
         {/* Right Actions */}
         <div className="flex items-center space-x-4">
-          <button 
-            onClick={onVTOOpen}
-            className="hidden sm:inline-block text-[9px] font-black uppercase tracking-[0.15em] border border-amber-500/50 px-3.5 py-2 text-amber-400 hover:bg-amber-500 hover:text-black transition-all duration-300 cursor-pointer rounded-full"
-          >
-            Try-On Live
-          </button>
+          {TRY_ON_LIVE_ENABLED && (
+            <button 
+              onClick={onVTOOpen}
+              className="hidden sm:inline-block text-[9px] font-black uppercase tracking-[0.15em] border border-amber-500/50 px-3.5 py-2 text-amber-400 hover:bg-amber-500 hover:text-black transition-all duration-300 cursor-pointer rounded-full"
+            >
+              Try-On Live
+            </button>
+          )}
 
           {/* Account Menu */}
           <div className="relative">
@@ -214,12 +217,14 @@ export default function Header({
             >
               <span>📅 Shade Match</span>
             </a>
-            <button
-              onClick={() => { onVTOOpen(); setIsMobileMenuOpen(false); }}
-              className="text-left py-2.5 text-xs text-amber-400 hover:text-amber-300 cursor-pointer flex items-center space-x-2 font-semibold"
-            >
-              <span>📸 Try-On Live</span>
-            </button>
+            {TRY_ON_LIVE_ENABLED && (
+              <button
+                onClick={() => { onVTOOpen(); setIsMobileMenuOpen(false); }}
+                className="text-left py-2.5 text-xs text-amber-400 hover:text-amber-300 cursor-pointer flex items-center space-x-2 font-semibold"
+              >
+                <span>📸 Try-On Live</span>
+              </button>
+            )}
             <button 
               onClick={() => { if (onNavigateShop) { onNavigateShop('Combos'); } else { setActiveTab('Combos'); } setIsMobileMenuOpen(false); }}
               className="text-left py-2.5 text-xs text-gray-400 hover:text-white cursor-pointer flex items-center space-x-2"
