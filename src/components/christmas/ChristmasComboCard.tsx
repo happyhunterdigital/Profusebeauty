@@ -58,25 +58,6 @@ export default function ChristmasComboCard({ combo, onAdd }: ChristmasComboCardP
           </span>
         </div>
 
-        {combo.freeGift && (
-          <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2.5 rounded-[6px] border border-[#D4AF37]/45 bg-[#08080A]/80 p-2.5 backdrop-blur-md">
-            <img
-              src={cld(combo.freeGift.image, 'q_auto,f_auto,w_140')}
-              alt={combo.freeGift.label}
-              loading="lazy"
-              decoding="async"
-              className="h-11 w-11 shrink-0 rounded-full border border-[#D4AF37]/50 object-cover"
-            />
-            <div className="text-left">
-              <p className="font-inter text-[8px] uppercase tracking-[0.2em] text-[#D4AF37]">
-                Included free
-              </p>
-              <p className="font-serif text-sm leading-tight text-[#F3E5AB]">
-                {combo.freeGift.label}
-              </p>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Details */}

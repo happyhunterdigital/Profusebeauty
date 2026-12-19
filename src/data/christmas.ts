@@ -102,22 +102,17 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     includes: [
       '1x HD Liquid Foundation 30ml: camera-ready, long-wear coverage',
       '1x Waterproof Makeup Remover: melts off long-wear makeup',
-      'FREE duo-fibre foundation brush: professional-grade softness',
+      'FREE foundation brush: professional-grade softness',
     ],
     selectors: [],
     showShadeAdvisorButton: true,
-    freeGift: {
-      label: 'FREE duo-fibre brush',
-      image:
-        'https://res.cloudinary.com/dafc66cma/image/upload/v1783184286/PB_Makeup_brush_by_User_Generated_Content_bl1edh.jpg',
-    },
   },
   {
     id: 'xmas-foundation-duo',
-    badge: 'Mix & Match',
+    badge: 'Pick Any 2',
     name: 'The Two-Shade Foundation Duo',
     shortName: 'Foundation Duo',
-    tagline: 'Two HD Liquid Foundations. Mix shades, contour, or gift the second bottle.',
+    tagline: 'Two full-size HD Liquid Foundations in the shades you choose. Wear them together, contour, or keep one to gift.',
     was: 750,
     now: 640,
     save: 110,
@@ -126,8 +121,8 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     imageAlt: 'Two Profuse Beauty HD Liquid Foundation bottles on a black and gold pedestal',
     includes: [
       '2x HD Liquid Foundation 30ml: full coverage, matte finish',
-      'Two shades matched with you by our shade advisor: one to keep, one to gift',
-      'Perfect for mixing your own highlight and contour shades',
+      'Pick any two shades: there is no fixed pairing or mix',
+      'Both bottles are full size: wear together, contour, or gift one',
     ],
     selectors: [],
     showShadeAdvisorButton: true,
