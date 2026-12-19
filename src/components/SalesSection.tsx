@@ -2,16 +2,25 @@ import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ShoppingBag, Tag, Sparkles } from 'lucide-react';
 import { Product } from '../types';
-import { comboProducts } from '../data';
+import { CHRISTMAS_COMBOS } from '../data/christmas';
 
 interface SalesSectionProps {
   isDarkMode: boolean;
   onAddToCart: (product: Product, shade: string | null, qty: number) => void;
 }
 
-// Combo/bundle products now live in data.ts (category 'Combos') so the exact
-// same catalog is browsable under Shop > Combos, per item 10.
-const saleBundles: Product[] = comboProducts;
+// The Christmas Edit is the only bundle campaign we surface here. Older
+// combos are intentionally retired (drafted in the CMS).
+const saleBundles: Product[] = CHRISTMAS_COMBOS.map((combo) => ({
+  id: combo.id,
+  name: combo.name,
+  category: 'Combos',
+  price: combo.now,
+  desc: combo.tagline,
+  swatches: [],
+  image: combo.image,
+  inStock: true,
+}));
 
 export default function SalesSection({ isDarkMode, onAddToCart }: SalesSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null);

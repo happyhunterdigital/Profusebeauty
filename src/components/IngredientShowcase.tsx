@@ -74,7 +74,7 @@ export default function IngredientShowcase({ isDarkMode }: IngredientShowcasePro
               preload="auto"
               className="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105"
             >
-              <source src="https://res.cloudinary.com/dafc66cma/video/upload/q_auto,f_auto/v1782491991/The_Evolution_of_Perfection_Profuse_Beauty_HD_Liquid_Founation_selfvf.mp4" type="video/mp4" />
+              <source src="https://res.cloudinary.com/dafc66cma/video/upload/v1797681578/Profuse_Beauty_HD_Liquid_Foundation_assembly_flow_bsc1hh.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
