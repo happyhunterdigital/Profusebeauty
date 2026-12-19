@@ -33,6 +33,7 @@ import PopupRenderer from './components/public/PopupRenderer';
 import ComboShowcase from './components/public/ComboShowcase';
 import GiveawayBanner from './components/public/GiveawayBanner';
 import { captureAffiliateRefFromURL, getActiveReferralCode } from './lib/affiliateTracking';
+import { TRY_ON_LIVE_ENABLED } from './lib/features';
 import { useCollection } from './lib/cms/hooks';
 import type { BogoRule } from './lib/cms/types';
 import { collection, query, where, getDocs, addDoc } from 'firebase/firestore';
@@ -405,7 +406,13 @@ export default function App() {
           <LipsCollection isDarkMode={isDarkMode} onAddToCart={handleAddToCart} />
         ) : (
           <>
-            <Hero isDarkMode={isDarkMode} onVTOOpen={() => setIsVTOOpen(true)} />
+            <Hero
+              isDarkMode={isDarkMode}
+              onVTOOpen={() => {
+                if (TRY_ON_LIVE_ENABLED) setIsVTOOpen(true);
+                else handleNavigateShop('Face');
+              }}
+            />
             <SalesSection isDarkMode={isDarkMode} onAddToCart={handleAddToCart} />
             <ComboShowcase isDarkMode={isDarkMode} onAddToCart={handleAddToCart} />
             <GiveawayBanner isDarkMode={isDarkMode} />
@@ -447,7 +454,9 @@ export default function App() {
       )}
       <ChatbotDrawer isOpen={isChatbotOpen} onClose={() => setIsChatbotOpen(false)} isDarkMode={isDarkMode} />
       <VideoLightboxModal isOpen={isVideoOpen} onClose={() => setIsVideoOpen(false)} />
-      <VirtualTryOnModal isOpen={isVTOOpen} onClose={() => setIsVTOOpen(false)} selectedShade={selectedShade} setSelectedShade={setSelectedShade} onAddToCart={(s) => handleAddToCart(products[0], s)} />
+      {TRY_ON_LIVE_ENABLED && (
+        <VirtualTryOnModal isOpen={isVTOOpen} onClose={() => setIsVTOOpen(false)} selectedShade={selectedShade} setSelectedShade={setSelectedShade} onAddToCart={(s) => handleAddToCart(products[0], s)} />
+      )}
       <WorkshopModal isOpen={isWorkshopOpen} onClose={() => setIsWorkshopOpen(false)} isDarkMode={isDarkMode} />
     </div>
   );
