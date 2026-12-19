@@ -57,6 +57,11 @@ const EDITORIAL_IMAGES = [
     caption: 'Take it off, gently',
     note: 'Waterproof Makeup Remover · no greasy film',
   },
+  {
+    src: 'https://res.cloudinary.com/dafc66cma/image/upload/v1797709384/Profuse_Beauty_model__highliterandbrush_ia4nc6.jpg',
+    caption: 'Glow, precisely placed',
+    note: 'Intense Highlighter & foundation brush · velvet matte radiance',
+  },
 ];
 
 const FAQS = [
@@ -403,10 +408,10 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
               </p>
             </div>
 
-            <div className="mt-10 grid gap-x-5 gap-y-12 md:grid-cols-[1.12fr_0.92fr_1.02fr]">
+            <div className="mt-10 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.08fr_0.88fr_1fr_0.94fr]">
               {EDITORIAL_IMAGES.map((image, index) => (
-                <figure key={image.caption} className={index === 1 ? 'md:mt-16' : index === 2 ? 'md:mt-7' : ''}>
-                  <div className={`overflow-hidden rounded-[4px] ${index === 1 ? 'aspect-[3/4]' : 'aspect-[4/5]'}`}>
+                <figure key={image.caption} className={index === 1 ? 'lg:mt-16' : index === 2 ? 'lg:mt-7' : index === 3 ? 'lg:mt-20' : ''}>
+                  <div className={`overflow-hidden rounded-[4px] ${index % 2 === 1 ? 'aspect-[3/4]' : 'aspect-[4/5]'}`}>
                     <img
                       src={cld(image.src, 'q_auto,f_auto,w_700')}
                       alt={image.caption}
