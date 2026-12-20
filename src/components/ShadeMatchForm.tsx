@@ -36,7 +36,7 @@ const FacebookIcon = () => (
 
 // ── Social links config ─────────────────────────────────────────────────────
 const SOCIAL_LINKS = [
-  { label: 'Instagram', href: 'https://www.instagram.com/profusebeauty', icon: <InstagramIcon />, color: 'hover:text-pink-500' },
+  { label: 'Instagram', href: 'https://www.instagram.com/profusebeauty_rsa', icon: <InstagramIcon />, color: 'hover:text-pink-500' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@profusebeauty', icon: <TikTokIcon />, color: 'hover:text-gray-900' },
   { label: 'Facebook', href: 'https://www.facebook.com/profusebeauty', icon: <FacebookIcon />, color: 'hover:text-blue-600' },
   { label: 'WhatsApp', href: 'https://wa.me/27812355910?text=Hi%20Profuse%20Beauty%2C%20I%20just%20booked%20a%20shade%20matching%20session%21', icon: <WhatsAppIcon />, color: 'hover:text-green-500' },
@@ -156,7 +156,7 @@ function buildEmailHtml(data: FormData, locationName: string, city: string): str
                 <tr>
                   <td align="center" style="padding-top:24px;border-top:1px solid #f0e8d8;">
                     <p style="margin:0 0 12px;font-size:12px;color:#aaa;letter-spacing:2px;text-transform:uppercase;">Follow Us</p>
-                    <a href="https://www.instagram.com/profusebeauty" style="margin:0 8px;color:#C9A96E;font-size:13px;text-decoration:none;">Instagram</a>
+                    <a href="https://www.instagram.com/profusebeauty_rsa" style="margin:0 8px;color:#C9A96E;font-size:13px;text-decoration:none;">Instagram</a>
                     <a href="https://www.tiktok.com/@profusebeauty" style="margin:0 8px;color:#C9A96E;font-size:13px;text-decoration:none;">TikTok</a>
                     <a href="https://www.facebook.com/profusebeauty" style="margin:0 8px;color:#C9A96E;font-size:13px;text-decoration:none;">Facebook</a>
                   </td>
