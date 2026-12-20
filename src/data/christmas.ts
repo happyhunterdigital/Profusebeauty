@@ -106,11 +106,6 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     ],
     selectors: [],
     showShadeAdvisorButton: true,
-    freeGift: {
-      label: 'FREE duo-fibre brush',
-      image:
-        'https://res.cloudinary.com/dafc66cma/image/upload/v1783184286/PB_Makeup_brush_by_User_Generated_Content_bl1edh.jpg',
-    },
   },
   {
     id: 'xmas-foundation-duo',
