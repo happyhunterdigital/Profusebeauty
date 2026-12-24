@@ -149,7 +149,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
     const descriptionTag = document.querySelector('meta[name="description"]');
     const previousDescription = descriptionTag?.getAttribute('content') ?? null;
 
-    const title = 'Profuse Beauty Christmas Combos 2026 | Black & Gold Gift Edit';
+    const title = 'Profuse Beauty Christmas Combos 2026';
     const description = `Shop Profuse Beauty Christmas combos: HD Liquid Foundation, waterproof makeup remover, eyeshadow palette and highlighter from R550. Nationwide delivery ${rand(CHRISTMAS_DELIVERY_FEE)} across South Africa.`;
     const pageUrl = `${window.location.origin}${CHRISTMAS_PATH}`;
 
@@ -172,7 +172,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
       {
         attribute: 'property',
         key: 'og:image:alt',
-        content: 'Profuse Beauty Christmas gift edit in black and gold',
+        content: 'Profuse Beauty Christmas combos',
       },
       { attribute: 'name', key: 'twitter:card', content: 'summary_large_image' },
       { attribute: 'name', key: 'twitter:title', content: title },
