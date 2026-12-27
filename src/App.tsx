@@ -29,6 +29,8 @@ import ThanksPage from './components/ThanksPage';
 import AffiliateRegister from './components/affiliate/AffiliateRegister';
 import AffiliateDashboard from './components/affiliate/AffiliateDashboard';
 import DynamicPage from './components/public/DynamicPage';
+import LegalPage from './components/legal/LegalPage';
+import Footer from './components/Footer';
 import PopupRenderer from './components/public/PopupRenderer';
 import ComboShowcase from './components/public/ComboShowcase';
 import GiveawayBanner from './components/public/GiveawayBanner';
@@ -38,83 +40,6 @@ import { useCollection } from './lib/cms/hooks';
 import type { BogoRule } from './lib/cms/types';
 import { collection, query, where, getDocs, addDoc } from 'firebase/firestore';
 import { db } from './lib/firebase';
-
-const Footer: React.FC<{ isDarkMode: boolean }> = ({ isDarkMode }) => {
-  return (
-    <footer className="bg-black border-t border-zinc-900 pt-16 pb-8 text-zinc-500 text-xs mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-zinc-900">
-        <div className="md:col-span-3 space-y-4">
-          <h4 className="font-serif text-[#fbbf24] uppercase tracking-wider text-xs font-bold">About Us</h4>
-          <p className="leading-relaxed text-[11px]">
-            Profuse Beauty is a premium South African cosmetics brand formulated by professional makeup artists to provide high-definition, hypoallergenic coverage.
-          </p>
-          <div className="space-y-1 font-mono text-[10px]">
-            <p>✉️ Email: info@profusebeauty.co.za</p>
-            <p>📞 Phone: 081 235 5910</p>
-          </div>
-        </div>
-
-        <div className="md:col-span-3 space-y-4">
-          <h4 className="font-serif text-[#fbbf24] uppercase tracking-wider text-xs font-bold">Our Services</h4>
-          <ul className="space-y-2 text-[11px]">
-            <li><a href="#bento-modules" className="hover:text-white transition-colors">Make-up Workshops</a></li>
-            <li><span className="text-gray-600">Conditions of Sales</span></li>
-            <li><span className="text-gray-600">Privacy Policy (POPIA compliant)</span></li>
-            <li><span className="text-gray-600">Returns & Refunds</span></li>
-          </ul>
-        </div>
-
-        <div className="md:col-span-3 space-y-4">
-          <h4 className="font-serif text-[#fbbf24] uppercase tracking-wider text-xs font-bold">Useful Links</h4>
-          <ul className="space-y-2 text-[11px]">
-            <li><span className="text-gray-600">Fast Shipping (3PL partners)</span></li>
-            <li><span className="text-gray-600">Secure Payments (Paystack & Ozow)</span></li>
-            <li><span className="text-gray-600">30-Day Return Policy</span></li>
-            <li><span className="text-gray-600">Business Development</span></li>
-          </ul>
-        </div>
-
-        <div className="md:col-span-3 space-y-4">
-          <h4 className="font-serif text-[#fbbf24] uppercase tracking-wider text-xs font-bold">Get 10% Off</h4>
-          <p className="leading-relaxed text-[11px]">Subscribe for instant access to pro-MUA kit drops and safety diagnostics.</p>
-          <div className="flex">
-            <input 
-              type="email" 
-              placeholder="Enter your email" 
-              className="bg-zinc-900 border border-zinc-800 p-2 text-xs text-white outline-none w-full"
-            />
-            <button 
-              onClick={() => alert("Check your inbox for your 10% discount code!")}
-              className="bg-[#fbbf24] text-black font-bold px-3 py-2 text-xs tracking-wider uppercase"
-            >
-              Join
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-zinc-600 space-y-4 md:space-y-0">
-        <span>🔒 Secure Cloudflare SSL active Turnstile protection.</span>
-        <div className="text-center">
-          <p>Copyright © 2025 Profuse Beauty Cosmetics. Created by HappyHunterDigital.com</p>
-          <div className="space-x-2 mt-1">
-            <span className="hover:text-white cursor-pointer">Privacy Policy</span>
-            <span>|</span>
-            <span className="hover:text-white cursor-pointer">Terms & Conditions</span>
-            <span>|</span>
-            <button
-              type="button"
-              onClick={() => document.dispatchEvent(new Event('hh:open-consent'))}
-              className="hover:text-white cursor-pointer"
-            >
-              Cookie settings
-            </button>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
 
 export default function App() {
   const { scrollYProgress } = useScroll();
@@ -342,12 +267,28 @@ export default function App() {
     );
   }
 
+
+  const isPrivacyPath = currentPath === '/privacy' || currentPath === '/privacy/';
+  const isTermsPath = currentPath === '/terms' || currentPath === '/terms/';
+  if (isPrivacyPath || isTermsPath) {
+    return (
+      <LegalPage
+        kind={isPrivacyPath ? 'privacy' : 'terms'}
+        onNavigate={(path) => {
+          setCurrentPath(path);
+          window.history.pushState({}, '', path);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  }
+
   // CMS-owned routes: anything not claimed by the storefront renders from the
   // `pages` collection. Unknown slugs show a tasteful 404 inside DynamicPage.
   const normalizedPath = currentPath.replace(/\/$/, '') || '/';
   const reservedPaths = [
     '/', '/shop', '/cart', '/checkout', '/lip', '/profile', '/admin',
-    '/christmas', '/thanks', '/affiliate', '/blog',
+    '/christmas', '/thanks', '/affiliate', '/blog', '/privacy', '/terms', '/shade-match',
   ];
   const isReserved =
     reservedPaths.includes(normalizedPath) ||
@@ -446,7 +387,7 @@ export default function App() {
           className="fixed z-40 right-5 bottom-24 lg:bottom-8 w-14 h-14 rounded-full bg-[#0a0a0a] border-2 border-[#d4af37] shadow-[0_4px_20px_rgba(212,175,55,0.35)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform overflow-hidden"
         >
           <img
-            src="https://res.cloudinary.com/dafc66cma/image/upload/v1783848833/PB_Chatbot_icon_hbtkc9.png"
+            src="https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783848833/PB_Chatbot_icon_hbtkc9.png"
             alt="Chat with Profuse Beauty"
             className="w-full h-full object-cover"
           />

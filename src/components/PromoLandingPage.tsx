@@ -44,10 +44,10 @@ const promoData: Record<string, any> = {
     normalPrice: 350.00,
     savings: 100.01,
     desc: 'HD Liquid Concealer and Contour at R249.99 Generous 20ml Tube, No Applicator Needed, Camouflage darkness under the eyes, reduce redness, and eliminate hyperpigmentation, Enjoy all-day wear without worrying about touch-ups. Use it for spot concealing, highlighting, or contouring just like the pros. Shade 3, High Definition Concealer by Profuse Beauty is your secret weapon for flawless, radiant skin.',
-    image: 'https://res.cloudinary.com/dafc66cma/image/upload/v1783171429/HD_Concealor_and_brushes_jp4icv.png',
+    image: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171429/HD_Concealor_and_brushes_jp4icv.png',
     mediaType: 'image',
-    mediaFiles: ['https://res.cloudinary.com/dafc66cma/image/upload/v1783171429/HD_Concealor_and_brushes_jp4icv.png'],
-    comboImages: ['https://res.cloudinary.com/dafc66cma/image/upload/v1783171429/HD_Concealor_and_brushes_jp4icv.png'],
+    mediaFiles: ['https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171429/HD_Concealor_and_brushes_jp4icv.png'],
+    comboImages: ['https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171429/HD_Concealor_and_brushes_jp4icv.png'],
     includesBrush: false,
     contents: [
       { icon: '✨', name: 'HD Liquid Concealer', desc: 'Generous 20ml Tube. Camouflage darkness & redness.' },
@@ -62,15 +62,15 @@ const promoData: Record<string, any> = {
     normalPrice: 380.00,
     savings: 130.00,
     desc: 'Luxury, lightweight loose powder to brighten certain area on your face that need to be highlighted.',
-    image: 'https://res.cloudinary.com/dafc66cma/image/upload/v1783171428/Powder_and_brush_yscw2f.png',
+    image: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171428/Powder_and_brush_yscw2f.png',
     mediaType: 'video',
     mediaFiles: [
       'https://res.cloudinary.com/dafc66cma/video/upload/q_auto,f_auto/v1783184532/PB_HD_powder_frfp3z.mp4',
       'https://res.cloudinary.com/dafc66cma/video/upload/q_auto,f_auto/v1783184532/HD_Perfecting_powder_and_Powder_brush._pax8qc.mp4'
     ],
     comboImages: [
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783171428/Powder_and_brush_yscw2f.png',
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783171422/HD_Perfecting_powder_and_Powder_brush_jhbqcc.png'
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171428/Powder_and_brush_yscw2f.png',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171422/HD_Perfecting_powder_and_Powder_brush_jhbqcc.png'
     ],
     includesBrush: true,
     contents: [
@@ -86,13 +86,13 @@ const promoData: Record<string, any> = {
     normalPrice: 400.00,
     savings: 120.00,
     desc: 'A full matte coating, hides skin imperfections, contains moisturizing components.',
-    image: 'https://res.cloudinary.com/dafc66cma/image/upload/v1783171424/Highlighter_and_brush._xnjjvo.png',
+    image: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171424/Highlighter_and_brush._xnjjvo.png',
     mediaType: 'carousel',
     mediaFiles: [
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783182556/Profuse_Beauty_Highlighter_UGC._f2b5vy.jpg',
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783182556/Profuse_Beauty_Highlighter_UGC_xugxbc.jpg'
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783182556/Profuse_Beauty_Highlighter_UGC._f2b5vy.jpg',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783182556/Profuse_Beauty_Highlighter_UGC_xugxbc.jpg'
     ],
-    comboImages: ['https://res.cloudinary.com/dafc66cma/image/upload/v1783171424/Highlighter_and_brush._xnjjvo.png'],
+    comboImages: ['https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171424/Highlighter_and_brush._xnjjvo.png'],
     includesBrush: true,
     contents: [
       { icon: '✨', name: 'Premium Highlighter', desc: 'Full matte coating, hides imperfections.' },
@@ -107,15 +107,15 @@ const promoData: Record<string, any> = {
     normalPrice: 480.00,
     savings: 160.00,
     desc: 'Highly pigmented formula with smooth application which provides a non-drying intense colour. 24 hour-wear, giving you a high-fashion matte finish.',
-    image: 'https://res.cloudinary.com/dafc66cma/image/upload/v1783171425/Buy_2_get_gloss_free._vxo5du.png',
+    image: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171425/Buy_2_get_gloss_free._vxo5du.png',
     mediaType: 'carousel',
     mediaFiles: [
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783181694/Profuse_Beauty_Model_using_Lip_gloss_lfqftr.jpg',
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783181694/Profuse_Beauty_Model_using_Lip_gloss._nnxrm3.jpg'
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783181694/Profuse_Beauty_Model_using_Lip_gloss_lfqftr.jpg',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783181694/Profuse_Beauty_Model_using_Lip_gloss._nnxrm3.jpg'
     ],
     comboImages: [
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783171428/Buy_2_get_gloss_free_ilktqf.png',
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783171425/Buy_2_get_gloss_free._vxo5du.png'
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171428/Buy_2_get_gloss_free_ilktqf.png',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171425/Buy_2_get_gloss_free._vxo5du.png'
     ],
     includesBrush: false,
     contents: [
@@ -131,14 +131,14 @@ const promoData: Record<string, any> = {
     normalPrice: 700.00,
     savings: 175.00,
     desc: 'High Definition Foundation has a 3-in-1 formulation as a concealer, primer and oil free uv protector. It is hypoallergenic, gives you flawless full coverage and an absolute matte finish.',
-    image: 'https://res.cloudinary.com/dafc66cma/image/upload/v1783171429/Buy1_get_1_50_off_qomjhf.png',
+    image: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171429/Buy1_get_1_50_off_qomjhf.png',
     mediaType: 'carousel',
     mediaFiles: [
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783182070/Profuse_Beauty_model_using_HD_Liquid_Foundation_evma8a.jpg',
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783182070/Profuse_Beauty_model_using_HD_Liquid_Foundation_finishing_touches_with_the_makeup_brush_q77o86.jpg',
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1783182070/Profuse_Beauty_model_using_HD_Liquid_Foundation._vikzo9.jpg'
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783182070/Profuse_Beauty_model_using_HD_Liquid_Foundation_evma8a.jpg',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783182070/Profuse_Beauty_model_using_HD_Liquid_Foundation_finishing_touches_with_the_makeup_brush_q77o86.jpg',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783182070/Profuse_Beauty_model_using_HD_Liquid_Foundation._vikzo9.jpg'
     ],
-    comboImages: ['https://res.cloudinary.com/dafc66cma/image/upload/v1783171429/Buy1_get_1_50_off_qomjhf.png'],
+    comboImages: ['https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783171429/Buy1_get_1_50_off_qomjhf.png'],
     includesBrush: false,
     contents: [
       { icon: '💧', name: 'HD Liquid Foundation', desc: '3-in-1 formulation (concealer, primer, uv protector).' },
@@ -150,9 +150,9 @@ const promoData: Record<string, any> = {
 const BrushCarousel = () => {
   const [index, setIndex] = useState(0);
   const brushImages = [
-    'https://res.cloudinary.com/dafc66cma/image/upload/v1783184286/PB_Makeup_brush_by_User_Generated_Content_bl1edh.jpg',
-    'https://res.cloudinary.com/dafc66cma/image/upload/v1783184286/PB_Makeup_brush_displayed_by_an_impressed_User_Generated_Content_ua1q5x.jpg',
-    'https://res.cloudinary.com/dafc66cma/image/upload/v1783184285/PB_Makeup_brush_by_User_Generated_Content._s1ojfy.jpg'
+    'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783184286/PB_Makeup_brush_by_User_Generated_Content_bl1edh.jpg',
+    'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783184286/PB_Makeup_brush_displayed_by_an_impressed_User_Generated_Content_ua1q5x.jpg',
+    'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783184285/PB_Makeup_brush_by_User_Generated_Content._s1ojfy.jpg'
   ];
 
   useEffect(() => {
@@ -263,46 +263,46 @@ const MediaEngine = ({ type, files }: { type: string, files: string[] }) => {
 // Custom Bespoke Lips Landing Page
 const LipsLandingPage = ({ onAddToCart }: { onAddToCart: (p: Product, shade: string | null, qty: number) => void }) => {
   const modelImages = [
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783195479/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss4_jqecwv.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783195478/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss3_pccksu.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783195476/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss_gy7l97.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783195475/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss2_jcewav.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783195473/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss1_ykaywd.jpg"
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783195479/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss4_jqecwv.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783195478/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss3_pccksu.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783195476/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss_gy7l97.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783195475/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss2_jcewav.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783195473/Profuse_Beauty_model_displaying_Lip_color-Lipstick-Lip_gloss1_ykaywd.jpg"
   ];
 
   const matteImages = [
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193567/PB_Matte_lipstick_02_qbr26m.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193574/Matte_11_iy7vad.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193571/PB_Mattelipstick_16_g6x49u.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193572/PB_Mattes_dkntcd.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193574/Matte_Lipsticks_pyesxq.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193573/PB09_Mattelipstick_niaeq4.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193636/Matte_16_hnwubc.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193637/PB_Mattelipstick_02_pvfffo.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193639/Matte_05_mgfqkp.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193641/PB11_Mattelipstick_t5ougm.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193643/Matte_12_tddym1.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193647/Skin_sbz6dx.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193649/PB_Matte_lipstick_01_qkjqvc.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193656/Matte_02_qpy5me.jpg"
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193567/PB_Matte_lipstick_02_qbr26m.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193574/Matte_11_iy7vad.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193571/PB_Mattelipstick_16_g6x49u.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193572/PB_Mattes_dkntcd.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193574/Matte_Lipsticks_pyesxq.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193573/PB09_Mattelipstick_niaeq4.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193636/Matte_16_hnwubc.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193637/PB_Mattelipstick_02_pvfffo.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193639/Matte_05_mgfqkp.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193641/PB11_Mattelipstick_t5ougm.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193643/Matte_12_tddym1.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193647/Skin_sbz6dx.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193649/PB_Matte_lipstick_01_qkjqvc.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193656/Matte_02_qpy5me.jpg"
   ];
 
   const mkImages = [
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193567/MK20_Matte_vi7qux.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193567/MK14_Velvet_Mattelipstick_xqck7q.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193571/PB_Mattelipstick_16_g6x49u.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193574/MK_Velvet_Matte_lipstick_range_oaesqd.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193576/MK14_Mattelipstick_ete1lr.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193642/MK01_Velvet_Mattelipstick_lehyd1.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193644/MK20_Velvet_Mattelipstick_f46sus.jpg"
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193567/MK20_Matte_vi7qux.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193567/MK14_Velvet_Mattelipstick_xqck7q.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193571/PB_Mattelipstick_16_g6x49u.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193574/MK_Velvet_Matte_lipstick_range_oaesqd.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193576/MK14_Mattelipstick_ete1lr.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193642/MK01_Velvet_Mattelipstick_lehyd1.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193644/MK20_Velvet_Mattelipstick_f46sus.jpg"
   ];
 
   const glossImages = [
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193652/Skin_Lipgloss_zhyz7t.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193643/Mocca_c2gjyk.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193638/PB_Clear_gloss_okxzhm.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193575/Retro_Lipgloss_fqs2os.jpg",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1783193568/LoveKiss_ogqzgs.jpg"
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193652/Skin_Lipgloss_zhyz7t.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193643/Mocca_c2gjyk.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193638/PB_Clear_gloss_okxzhm.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193575/Retro_Lipgloss_fqs2os.jpg",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783193568/LoveKiss_ogqzgs.jpg"
   ];
 
   const [heroIndex, setHeroIndex] = useState(0);

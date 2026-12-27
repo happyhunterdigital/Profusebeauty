@@ -14,30 +14,30 @@ interface ShadeModel {
 }
 
 const SHADE_MODELS: ShadeModel[] = [
-  { shade: '05', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371509/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_05_i4vztk.jpg' },
-  { shade: '06', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371512/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_06_il81lr.jpg' },
-  { shade: '07', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371512/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_07_ckqvel.jpg' },
-  { shade: '08', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371517/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_08_jul6rb.jpg' },
-  { shade: '09', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371509/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_09_l1tgre.jpg' },
+  { shade: '05', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371509/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_05_i4vztk.jpg' },
+  { shade: '06', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371512/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_06_il81lr.jpg' },
+  { shade: '07', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371512/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_07_ckqvel.jpg' },
+  { shade: '08', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371517/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_08_jul6rb.jpg' },
+  { shade: '09', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371509/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_09_l1tgre.jpg' },
   {
     shade: '10',
-    url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371513/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_10_qnwndt.jpg',
-    afterUrl: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371956/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_10_2_i5n4xr.jpg',
+    url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371513/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_10_qnwndt.jpg',
+    afterUrl: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371956/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_10_2_i5n4xr.jpg',
   },
-  { shade: '11', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371509/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_11_bm5dy5.jpg' },
-  { shade: '12', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371514/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_12_yfej4o.jpg' },
-  { shade: '35', url: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371514/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_35_kvffhr.jpg' },
+  { shade: '11', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371509/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_11_bm5dy5.jpg' },
+  { shade: '12', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371514/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_12_yfej4o.jpg' },
+  { shade: '35', url: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371514/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_35_kvffhr.jpg' },
 ];
 
 const SHADE_PRODUCT_IMAGES: Record<string, string> = {
-  '05': 'https://res.cloudinary.com/dafc66cma/image/upload/v1779370847/HD_Liquid_Foundation_Shade_05_p4801l.jpg',
-  '06': 'https://res.cloudinary.com/dafc66cma/image/upload/v1779370845/HD_Liquid_Foundation_Shade_06_ufmjya.jpg',
-  '07': 'https://res.cloudinary.com/dafc66cma/image/upload/v1779370847/HD_Liquid_Foundation_Shade_07_u3jjhi.jpg',
-  '08': 'https://res.cloudinary.com/dafc66cma/image/upload/v1779370840/HD_Liquid_Foundation_Shade_8.._h1t3qr.jpg',
-  '35': 'https://res.cloudinary.com/dafc66cma/image/upload/v1779370847/HD_Liquid_Foundation_Shade_35_qbnamt.jpg',
+  '05': 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779370847/HD_Liquid_Foundation_Shade_05_p4801l.jpg',
+  '06': 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779370845/HD_Liquid_Foundation_Shade_06_ufmjya.jpg',
+  '07': 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779370847/HD_Liquid_Foundation_Shade_07_u3jjhi.jpg',
+  '08': 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779370840/HD_Liquid_Foundation_Shade_8.._h1t3qr.jpg',
+  '35': 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779370847/HD_Liquid_Foundation_Shade_35_qbnamt.jpg',
 };
 
-const FALLBACK_PRODUCT_IMAGE = 'https://res.cloudinary.com/dafc66cma/image/upload/v1779370840/HD_Liquid_Foundation_Shade_8.._h1t3qr.jpg';
+const FALLBACK_PRODUCT_IMAGE = 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779370840/HD_Liquid_Foundation_Shade_8.._h1t3qr.jpg';
 
 const FEATURES = [
   { icon: Camera, label: 'High-definition finish for camera-ready skin' },

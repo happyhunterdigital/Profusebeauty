@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /profile
+Disallow: /thanks
+
+Sitemap: https://profusebeauty-682fb.web.app/sitemap.xml

@@ -18,8 +18,8 @@ export default function BeforeAfterReveal({ isDarkMode }: BeforeAfterRevealProps
   const [isTapped, setIsTapped] = useState(false);
 
   // Cloudinary assets provided by the user
-  const beforeUrl = getOptimizedUrl("https://res.cloudinary.com/dafc66cma/image/upload/v1797679905/1._Profuse_Beauty._hover_reveal_model_before_ohlbov.png");
-  const afterUrl = getOptimizedUrl("https://res.cloudinary.com/dafc66cma/image/upload/v1797679906/2._Profuse_Beauty._hover_reveal_model_after_lm71tv.png");
+  const beforeUrl = getOptimizedUrl("https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1797679905/1._Profuse_Beauty._hover_reveal_model_before_ohlbov.png");
+  const afterUrl = getOptimizedUrl("https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1797679906/2._Profuse_Beauty._hover_reveal_model_after_lm71tv.png");
 
   // Determine if we should show the "After" state based on hover or mobile tap toggles
   const showAfter = isHovered || isTapped;

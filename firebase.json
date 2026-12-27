@@ -15,7 +15,83 @@
     ],
     "rewrites": [
       {
-        "source": "**",
+        "source": "/",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/shop",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/cart",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/checkout",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/lip",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/lip/**",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/profile",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/christmas",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/thanks",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/affiliate",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/affiliate/register",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/blog",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/blog/**",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/promo",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/promo/**",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/privacy",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/terms",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/shade-match",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/shade-match/**",
         "destination": "/index.html"
       }
     ],

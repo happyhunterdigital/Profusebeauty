@@ -20,14 +20,14 @@ interface HeroProps {
 
 
 const heroImages = [
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187645/Hero_Image_of_Profuse_Beauty1_xmuquq.jpg",
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187644/Hero_Image_of_Profuse_Beauty2_l7fewk.jpg",
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187639/Hero_Image_of_Profuse_Beauty3_hmmiyr.jpg",
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187656/Hero_Image_of_Profuse_Beauty5_vukfzj.jpg",
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187667/Hero_Image_of_Profuse_Beauty6_daqmv6.jpg",
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187668/Hero_Image_of_Profuse_Beauty7_nj6lcw.jpg",
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187643/Hero_Image_of_Profuse_Beauty_8_co5obd.jpg",
-  "https://res.cloudinary.com/dafc66cma/image/upload/v1783187647/Hero_Image_of_Profuse_Beauty_jdmllk.jpg"
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187645/Hero_Image_of_Profuse_Beauty1_xmuquq.jpg",
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187644/Hero_Image_of_Profuse_Beauty2_l7fewk.jpg",
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187639/Hero_Image_of_Profuse_Beauty3_hmmiyr.jpg",
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187656/Hero_Image_of_Profuse_Beauty5_vukfzj.jpg",
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187667/Hero_Image_of_Profuse_Beauty6_daqmv6.jpg",
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187668/Hero_Image_of_Profuse_Beauty7_nj6lcw.jpg",
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187643/Hero_Image_of_Profuse_Beauty_8_co5obd.jpg",
+  "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783187647/Hero_Image_of_Profuse_Beauty_jdmllk.jpg"
 ];
 
 // Helper to inject Cloudinary optimization and scaling params

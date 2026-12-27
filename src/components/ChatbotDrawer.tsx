@@ -14,7 +14,7 @@ interface ChatMessage {
   text: string;
 }
 
-const CHATBOT_ICON = 'https://res.cloudinary.com/dafc66cma/image/upload/v1783848833/PB_Chatbot_icon_hbtkc9.png';
+const CHATBOT_ICON = 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783848833/PB_Chatbot_icon_hbtkc9.png';
 
 // Renders the AI's lightweight **bold** markdown as real <strong> text instead
 // of showing literal asterisks — the system prompt is instructed to only ever

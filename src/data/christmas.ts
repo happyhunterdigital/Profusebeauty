@@ -28,9 +28,9 @@ export const EFT_DETAILS = {
 
 export const CHRISTMAS_HERO = {
   desktop:
-    'https://res.cloudinary.com/dafc66cma/image/upload/v1797345991/Profuse_Beauty_Cosmetic_hero_image_n10ghu.jpg',
+    'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1797345991/Profuse_Beauty_Cosmetic_hero_image_n10ghu.jpg',
   mobile:
-    'https://res.cloudinary.com/dafc66cma/image/upload/v1797345990/Profuse_Beauty_Cosmetic__mobile_hero_image_ujs6ia.jpg',
+    'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1797345990/Profuse_Beauty_Cosmetic__mobile_hero_image_ujs6ia.jpg',
 };
 
 /** 1200x630 social share image (Facebook, WhatsApp, X, LinkedIn) from the desktop hero. */
@@ -96,7 +96,7 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     now: 550,
     save: 150,
     image:
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1797348510/Profuse_Beauty__HD_Liquid_Foundation__and_makeup_remover_Plus_Free_Brush_kp3rbf.jpg',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1797348510/Profuse_Beauty__HD_Liquid_Foundation__and_makeup_remover_Plus_Free_Brush_kp3rbf.jpg',
     imageAlt:
       'Profuse Beauty HD Liquid Foundation and waterproof makeup remover with a free foundation brush',
     includes: [
@@ -117,7 +117,7 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     now: 640,
     save: 110,
     image:
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1797345990/Profuse_Beauty_Two_HD_Liquid_foundation_bottles_on_pedestal__y1czky.jpg',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1797345990/Profuse_Beauty_Two_HD_Liquid_foundation_bottles_on_pedestal__y1czky.jpg',
     imageAlt: 'Two Profuse Beauty HD Liquid Foundation bottles on a black and gold pedestal',
     includes: [
       '2x HD Liquid Foundation 30ml: full coverage, matte finish',
@@ -137,7 +137,7 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     now: 570,
     save: 100,
     image:
-      'https://res.cloudinary.com/dafc66cma/image/upload/v1797345990/EyeShadowpalletandPigment_highlight_on_marble_pededal_fhs6rq.jpg',
+      'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1797345990/EyeShadowpalletandPigment_highlight_on_marble_pededal_fhs6rq.jpg',
     imageAlt:
       'Profuse Beauty eyeshadow palette and pigment highlighter on a marble pedestal',
     includes: [

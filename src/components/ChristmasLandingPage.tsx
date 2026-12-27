@@ -43,17 +43,17 @@ interface ChristmasLandingPageProps {
 
 const EDITORIAL_IMAGES = [
   {
-    src: 'https://res.cloudinary.com/dafc66cma/image/upload/v1785371956/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_10_2_i5n4xr.jpg',
+    src: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1785371956/Profuse_Beauty_model_wearing_HD_Liquid_Foundation_Shade_10_2_i5n4xr.jpg',
     caption: 'Shade 10, golden hour',
     note: 'HD Liquid Foundation · full coverage, matte finish',
   },
   {
-    src: 'https://res.cloudinary.com/dafc66cma/image/upload/v1783192527/Profuse_Beauty_model_display_Soft-Eyeshadow_pallet1_dhjf8d.jpg',
+    src: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783192527/Profuse_Beauty_model_display_Soft-Eyeshadow_pallet1_dhjf8d.jpg',
     caption: 'Party-season pigment',
     note: '12-pan eyeshadow palette · mattes, shimmers, glitters',
   },
   {
-    src: 'https://res.cloudinary.com/dafc66cma/image/upload/v1783190975/Profuse_Beauty_model_displaying_Waterproof_Makeup_remover_i4ypge.jpg',
+    src: 'https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1783190975/Profuse_Beauty_model_displaying_Waterproof_Makeup_remover_i4ypge.jpg',
     caption: 'Take it off, gently',
     note: 'Waterproof Makeup Remover · no greasy film',
   },
@@ -284,7 +284,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
             aria-label="Profuse Beauty home"
           >
             <img
-              src="https://res.cloudinary.com/dafc66cma/image/upload/v1779372708/Profuse_Beauty_Logo_ofjoiq.png"
+              src="https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372708/Profuse_Beauty_Logo_ofjoiq.png"
               alt="Profuse Beauty"
               className="h-10 w-auto object-contain sm:h-11"
             />
@@ -603,7 +603,7 @@ export default function ChristmasLandingPage({ onBackToStore }: ChristmasLanding
           <div className="grid gap-8 md:grid-cols-4">
             <div className="md:col-span-2">
               <img
-                src="https://res.cloudinary.com/dafc66cma/image/upload/v1779372708/Profuse_Beauty_Logo_ofjoiq.png"
+                src="https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372708/Profuse_Beauty_Logo_ofjoiq.png"
                 alt="Profuse Beauty"
                 className="h-11 w-auto object-contain"
               />

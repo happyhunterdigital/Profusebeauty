@@ -21,8 +21,8 @@ export default function BentoGrid({
   const [ugcIndex, setUgcIndex] = useState(0);
   
   const ugcImages = [
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1782255676/Waterproof_Makeup_Remover_UGC_i0nja3.png",
-    "https://res.cloudinary.com/dafc66cma/image/upload/v1782255677/Waterproof_Makeup_Remover_UGC3_ddxmvw.png"
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1782255676/Waterproof_Makeup_Remover_UGC_i0nja3.png",
+    "https://res.cloudinary.com/dafc66cma/image/upload/f_auto,q_auto,w_1200,c_limit/v1782255677/Waterproof_Makeup_Remover_UGC3_ddxmvw.png"
   ];
 
   useEffect(() => {
