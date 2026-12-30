@@ -128,8 +128,13 @@ export default function ProductStore({
   const isSearchActive = !!searchQuery;
   const openFolder: ProductFolder | undefined = openFolderId ? FOLDERS.find(f => f.id === openFolderId) : undefined;
 
+  // Firestore docs older than a folder assignment may lack `folder`; fall back
+  // by product id so the powder (and any legacy doc) still lands in its tile.
+  const folderIdOf = (p: Product): string | undefined =>
+    p.folder || (p.id === 'powder-hd-perfecting' ? 'hd-loose-powder' : undefined);
+
   // Products that belong to the currently-open folder, grouped by sub-folder heading
-  const folderProducts = openFolder ? products.filter(p => p.folder === openFolder.id) : [];
+  const folderProducts = openFolder ? products.filter(p => folderIdOf(p) === openFolder.id) : [];
   const folderGroups: { subFolder: string | null; items: Product[] }[] = [];
   if (openFolder) {
     folderProducts.forEach(p => {
@@ -146,13 +151,17 @@ export default function ProductStore({
   // Folder tiles that should appear as cards in the main grid (only when not searching and not already inside a folder)
   const visibleFolders = (!isSearchActive && !openFolder)
     ? FOLDERS.filter(f => selectedCategory === 'All' || f.category.toLowerCase() === selectedCategory.toLowerCase())
-             .filter(f => products.some(p => p.folder === f.id))
+             .filter(f => products.some(p => folderIdOf(p) === f.id))
     : [];
 
+  // Shop landing ("All", no search, no deep-linked category) shows collection
+  // folders only — products appear once a folder or a category is chosen.
+  const isShopLanding = !openFolder && !isSearchActive && selectedCategory === 'All' && !initialCategory;
+
   // Standalone products for the grid: everything matching the filters, minus items tucked into a visible folder tile
-  const standaloneProducts = openFolder
+  const standaloneProducts = openFolder || isShopLanding
     ? []
-    : filteredProducts.filter(p => isSearchActive || !p.folder || !visibleFolders.some(f => f.id === p.folder));
+    : filteredProducts.filter(p => isSearchActive || !folderIdOf(p) || !visibleFolders.some(f => f.id === folderIdOf(p)));
 
   const product = products.find(p => p.id === activeProductId);
 
@@ -210,7 +219,7 @@ export default function ProductStore({
             {openFolder ? openFolder.name : 'Shop Collections'}
           </h2>
           <p className="text-[#0a0a0a]/80 font-medium text-[16px]">
-            {openFolder ? (openFolder.description || 'Browse this collection.') : 'Browse our professional-grade cosmetics individually.'}
+            {openFolder ? (openFolder.description || 'Browse this collection.') : selectedCategory === 'All' && !isSearchActive ? 'Choose a collection to explore.' : 'Browse our professional-grade cosmetics individually.'}
           </p>
         </div>
         
@@ -263,7 +272,7 @@ export default function ProductStore({
       {!openFolder && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 mb-16">
           {visibleFolders.map((f, idx) => {
-            const itemCount = products.filter(p => p.folder === f.id).length;
+            const itemCount = products.filter(p => folderIdOf(p) === f.id).length;
             return (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}

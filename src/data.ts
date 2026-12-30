@@ -131,6 +131,7 @@ const powderProducts: Product[] = [
     desc: 'An extremely lightweight, oil control, long-lasting Perfecting Loose Face Powder that minimizes Pores, Perfects Skin. Sets Makeup and ensures a matte finish. Available in shades: 1, 3, 4.',
     swatches: [],
     image: "https://res.cloudinary.com/dafc66cma/image/upload/v1782252210/HD_Perfecting_loose_setting_powder_03_xcvl2u.jpg",
+    folder: 'hd-loose-powder',
     tones: POWDER_SHADE_TONES.map(t => ({ name: `Shade ${t.shade}`, hex: t.hex }))
   }
 ];
@@ -439,14 +440,21 @@ export const FOLDERS: ProductFolder[] = [
   },
   {
     id: 'concealer-contour',
-    name: 'HD Liquid Concealer & Contour',
+    name: 'HD Liquid Concealers and contours',
     category: 'Face',
     heroImage: CONCEALER_CONTOUR_HERO,
     description: 'Camouflage, brighten, and sculpt — the full concealer and contour lineup in one place.'
   },
   {
+    id: 'hd-loose-powder',
+    name: 'HD Perfecting Loose Setting Powder',
+    category: 'Face',
+    heroImage: 'https://res.cloudinary.com/dafc66cma/image/upload/v1782252210/HD_Perfecting_loose_setting_powder_03_xcvl2u.jpg',
+    description: 'Lightweight loose setting powder in shades 1, 3 and 4.'
+  },
+  {
     id: 'lip-colour',
-    name: 'Lip Colour',
+    name: 'Lipsticks and Lip-glosses',
     category: 'Lips',
     heroImage: LIP_COLOUR_HERO,
     description: 'Lipsticks, mattes, glosses and the MK Collection, all together.'

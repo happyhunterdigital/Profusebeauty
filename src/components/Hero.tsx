@@ -6,7 +6,6 @@ import { CHRISTMAS_DELIVERY_FEE, CHRISTMAS_HERO, cld, rand, whatsappLink } from 
 
 interface HeroProps {
   isDarkMode?: boolean;
-  onVTOOpen?: () => void;
   /**
    * "christmas" renders the December campaign hero instead of the evergreen
    * slider. The art is full-bleed edge to edge through a real <picture>:
@@ -36,7 +35,7 @@ const getOptimizedUrl = (url: string, width?: number) => {
   return url.replace('/upload/', `/upload/${replacement}/`);
 };
 
-export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: HeroProps) {
+export default function Hero({ variant = 'default', onShopCombos }: HeroProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const isChristmas = variant === 'christmas';
 
@@ -252,14 +251,14 @@ export default function Hero({ onVTOOpen, variant = 'default', onShopCombos }: H
             transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
             className="mt-8 lg:mt-10 flex flex-wrap items-center gap-4 sm:gap-6"
           >
-            <button 
-              onClick={onVTOOpen}
-              data-analytics-id="hero-vto-cta"
+            <a
+              href="/shade-match/"
+              data-analytics-id="hero-shade-match-cta"
               className="group bg-[#d4af37] hover:bg-[#b5952f] text-[#0a0a0a] px-6 sm:px-8 py-4 text-[11px] sm:text-xs tracking-widest uppercase font-black flex items-center gap-2 transition-colors shadow-lg"
             >
               DISCOVER YOUR SHADE
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            </a>
             <div className="hidden sm:flex items-center gap-3 border-l border-white/20 pl-6 ml-2">
               <Award className="w-8 h-8 text-amber-400/60" />
               <div className="flex flex-col">

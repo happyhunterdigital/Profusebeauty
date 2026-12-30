@@ -15,7 +15,7 @@ import CartDrawer from './components/CartDrawer';
 import ChatbotDrawer from './components/ChatbotDrawer';
 import TrustBridge from './components/TrustBridge';
 import VideoLightboxModal from './components/VideoLightboxModal';
-import VirtualTryOnModal from './components/VirtualTryOnModal';
+
 import WorkshopModal from './components/WorkshopModal';
 import Testimonials from './components/Testimonials';
 import LipsCollection from './components/LipsCollection';
@@ -117,10 +117,8 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isChatbotOpen, setIsChatbotOpen] = useState<boolean>(false);
-  const [isVTOOpen, setIsVTOOpen] = useState<boolean>(false);
   const [isWorkshopOpen, setIsWorkshopOpen] = useState<boolean>(false);
   const [isVideoOpen, setIsVideoOpen] = useState<boolean>(false);
-  const [selectedShade, setSelectedShade] = useState<string>('#07');
   const [activeTab, setActiveTab] = useState<string>('All');
   const [shopCategoryFilter, setShopCategoryFilter] = useState<string | undefined>(undefined);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -367,7 +365,6 @@ export default function App() {
         setIsDarkMode={setIsDarkMode} 
         cartCount={cart.reduce((sum, i) => sum + i.qty, 0)} 
         onCartOpen={() => setIsCartOpen(true)}
-        onVTOOpen={() => setIsVTOOpen(true)}
         activeTab={activeTab}
         setActiveTab={(tab) => {
           setActiveTab(tab);
@@ -401,7 +398,7 @@ export default function App() {
           <LipsCollection isDarkMode={isDarkMode} onAddToCart={handleAddToCart} />
         ) : (
           <>
-            <Hero isDarkMode={isDarkMode} onVTOOpen={() => setIsVTOOpen(true)} />
+            <Hero isDarkMode={isDarkMode} />
             <SalesSection isDarkMode={isDarkMode} onAddToCart={handleAddToCart} />
             <BeforeAfterReveal isDarkMode={isDarkMode} />
             <BentoGrid 
@@ -419,7 +416,7 @@ export default function App() {
       </main>
 
       <Footer isDarkMode={isDarkMode} />
-      <MobileBottomNav cartCount={cart.reduce((sum, i) => sum + i.qty, 0)} onCartOpen={() => setIsCartOpen(true)} onVTOOpen={() => setIsVTOOpen(true)} onShopOpen={() => handleNavigateShop(undefined)} />
+      <MobileBottomNav cartCount={cart.reduce((sum, i) => sum + i.qty, 0)} onCartOpen={() => setIsCartOpen(true)} onShopOpen={() => handleNavigateShop(undefined)} />
       
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cart} onUpdateQty={handleUpdateQty} onRemoveItem={handleRemoveItem} />
 
@@ -440,7 +437,7 @@ export default function App() {
       )}
       <ChatbotDrawer isOpen={isChatbotOpen} onClose={() => setIsChatbotOpen(false)} isDarkMode={isDarkMode} />
       <VideoLightboxModal isOpen={isVideoOpen} onClose={() => setIsVideoOpen(false)} />
-      <VirtualTryOnModal isOpen={isVTOOpen} onClose={() => setIsVTOOpen(false)} selectedShade={selectedShade} setSelectedShade={setSelectedShade} onAddToCart={(s) => handleAddToCart(products[0], s)} />
+      {/* Try-On Live suspended */}
       <WorkshopModal isOpen={isWorkshopOpen} onClose={() => setIsWorkshopOpen(false)} isDarkMode={isDarkMode} />
     </div>
   );
