@@ -14,6 +14,7 @@
   <!-- FIREBASE COMPAT SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 
   <style>
     :root {
@@ -407,11 +408,13 @@ var firebaseConfig = {
 // INITIALIZE FIREBASE
 // ═══════════════════════════════════════════════════════════════
 var db = null;
+var fbFunctions = null;
 var firebaseInitialized = false;
 
 try {
   firebase.initializeApp(firebaseConfig);
   db = firebase.firestore();
+  fbFunctions = firebase.app().functions("us-central1");
   firebaseInitialized = true;
   console.log("[Firebase] ✅ Initialized successfully. Project:", firebaseConfig.projectId);
 } catch (e) {
@@ -607,58 +610,18 @@ function submitForm() {
     .then(function(docRef) {
       console.log("[Submit] ✅ Booking saved:", docRef.id);
 
-      // ─── 2. Queue acknowledgment email in /mail ───
-      // NOTE: No 'from' or 'replyTo' fields — the extension uses its
-      // configured defaults (profusebeauty@gmail.com)
-      var emailPromise;
-      if (formData.email) {
-        var esc = function(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
-        emailPromise = db.collection("mail").add({
-          to: formData.email,
-          message: {
-            subject: "Your Shade Matching Session is Confirmed!",
-            html:
-              '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#333;">' +
-                '<h2 style="color:#C9A96E;">Hi ' + esc(formData.fullName) + ',</h2>' +
-                '<p>Your shade matching session has been reserved. We have sent a confirmation to your phone.</p>' +
-                '<table style="width:100%;border-collapse:collapse;margin:20px 0;">' +
-                  '<tr style="border-bottom:1px solid #eee;"><td style="padding:10px 0;font-weight:bold;">Name</td><td style="padding:10px 0;">' + esc(formData.fullName) + '</td></tr>' +
-                  '<tr style="border-bottom:1px solid #eee;"><td style="padding:10px 0;font-weight:bold;">Location</td><td style="padding:10px 0;">' + esc(locNames[formData.location]) + '</td></tr>' +
-                  '<tr style="border-bottom:1px solid #eee;"><td style="padding:10px 0;font-weight:bold;">Available</td><td style="padding:10px 0;">Every day, 10:00am - 4:30pm</td></tr>' +
-                  '<tr style="border-bottom:1px solid #eee;"><td style="padding:10px 0;font-weight:bold;">Time</td><td style="padding:10px 0;">' + esc(formData.time) + '</td></tr>' +
-                  '<tr style="border-bottom:1px solid #eee;"><td style="padding:10px 0;font-weight:bold;">Phone</td><td style="padding:10px 0;">' + esc(formData.phone) + '</td></tr>' +
-                  '<tr style="border-bottom:1px solid #eee;"><td style="padding:10px 0;font-weight:bold;">Email</td><td style="padding:10px 0;">' + esc(formData.email) + '</td></tr>' +
-                '</table>' +
-                '<p>See you there!</p>' +
-                '<p style="color:#999;font-size:12px;margin-top:40px;">Profuse Beauty<br><a href="https://profusebeauty.co.za" style="color:#C9A96E;">profusebeauty.co.za</a></p>' +
-              '</div>',
-            text:
-              'Hi ' + formData.fullName + ',\n\n' +
-              'Your shade matching session has been reserved.\n\n' +
-              'Location: ' + locNames[formData.location] + '\n' +
-              'Available: Every day, 10:00am - 4:30pm\n' +
-              'Time: ' + formData.time + '\n' +
-              'Phone: ' + formData.phone + '\n' +
-              'Email: ' + formData.email + '\n\n' +
-              'See you there!\n\n' +
-              'Profuse Beauty\nhttps://profusebeauty.co.za'
-          }
-        });
-      } else {
-        // No email provided — queue an internal notification instead
-        emailPromise = db.collection("mail").add({
-          to: "info@profusebeauty.co.za",
-          message: {
-            subject: "New Shade Matching Booking (no email provided)",
-            text: "Name: " + formData.fullName + "\nPhone: " + formData.phone + "\nLocation: " + locNames[formData.location] + "\nTime: " + formData.time
-          }
-        });
+      // ─── 2. Queue acknowledgment email server-side (clients cannot write to /mail) ───
+      if (!fbFunctions) {
+        throw new Error("Functions service unavailable");
       }
-
-      return emailPromise;
+      var queueBookingEmail = fbFunctions.httpsCallable("queueBookingEmail");
+      return queueBookingEmail({
+        kind: "shadeMatchingBooking",
+        bookingId: docRef.id
+      });
     })
-    .then(function(mailRef) {
-      console.log("[Submit] ✅ Email queued in /mail:", mailRef ? mailRef.id : "internal-notification");
+    .then(function(result) {
+      console.log("[Submit] ✅ Email queue result:", result && result.data ? result.data : "ok");
       showSuccess();
     })
     .catch(function(err) {

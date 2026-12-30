@@ -43,16 +43,6 @@ service cloud.firestore {
         && request.resource.data.keys().size() <= 20;
     }
 
-    function isValidMailData() {
-      return request.resource.data.keys().hasAll(['to', 'message'])
-        && request.resource.data.to is string
-        && request.resource.data.to.lower().matches('.*@.*[.].*')
-        && request.resource.data.to.size() <= 100
-        && request.resource.data.message is string
-        && request.resource.data.message.size() <= 10000
-        && request.resource.data.keys().size() <= 10;
-    }
-
     // Rate-limit bookings: only allow 3 writes per unique document prefix per hour
     function isNotRateLimited() {
       return !request.time || (
@@ -75,10 +65,9 @@ service cloud.firestore {
     }
 
     // Firebase "Trigger Email from Firestore" extension collection
-    // Public create so the booking form can queue emails without auth
+    // Server-only: the queueBookingEmail callable writes here via the Admin SDK.
     match /mail/{mailId} {
-      allow create: if isValidMailData() && request.resource.data.keys().size() <= 10;
-      allow read, update, delete: if false;
+      allow read, write: if false;
     }
   }
 }

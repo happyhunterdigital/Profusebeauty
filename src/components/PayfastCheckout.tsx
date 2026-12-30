@@ -2,30 +2,33 @@ import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../lib/firebase'; // import initialized services
+import type { OrderDraft } from '../types';
+
+interface PayfastSignatureResult {
+  signature: string;
+  payload: Record<string, string>;
+  payfastUrl: string;
+  orderId: string;
+  totalCents: number;
+}
 
 interface PayfastCheckoutProps {
   amount: number;
-  itemName: string;
-  itemDescription: string;
+  order: OrderDraft;
   onCancel: () => void;
   /** Where Payfast sends the shopper after a successful payment. Path only — the
    *  cloud function allow-lists it and prefixes the site origin. */
   returnPath?: string;
   /** Where the shopper lands if they abandon the payment page. */
   cancelPath?: string;
-  /** Optional order reference. Doubles as the Payfast m_payment_id (and the
-   *  Firestore order document id), so pass one when you already have it. */
-  orderRef?: string;
 }
 
 export default function PayfastCheckout({
   amount,
-  itemName,
-  itemDescription,
+  order,
   onCancel,
   returnPath = '/thanks',
   cancelPath = '/cart',
-  orderRef,
 }: PayfastCheckoutProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -39,19 +42,19 @@ export default function PayfastCheckout({
     setError(null);
 
     try {
-      const generatePayfastSignature = httpsCallable(functions, 'generatePayfastSignature');
-      
+      const generatePayfastSignature = httpsCallable<
+        { order: OrderDraft; returnPath: string; cancelPath: string },
+        PayfastSignatureResult
+      >(functions, 'generatePayfastSignature');
+
       const result = await generatePayfastSignature({
-        amount: amount,
-        itemName: itemName,
-        itemDescription: itemDescription,
-        mPaymentId: orderRef || `ORD-${Date.now()}`,
+        order,
         returnPath,
         cancelPath,
       });
 
-      const data = result.data as { signature: string, payload: Record<string, string>, payfastUrl: string };
-      
+      const data = result.data;
+
       setPayfastData(data.payload);
       setSignature(data.signature);
       setPayfastUrl(data.payfastUrl || "https://sandbox.payfast.co.za/eng/process");

@@ -514,13 +514,12 @@ export default function ChristmasBagDrawer({
       {payfastOpen && (
         <PayfastCheckout
           amount={total}
-          itemName={`Profuse Beauty Christmas Order ${orderRef}`.slice(0, 100)}
-          itemDescription={`${orderLines.replace(/\n/g, ' | ')} | ${customerBlock.replace(
-            /\n/g,
-            ', ',
-          )}`.slice(0, 240)}
+          order={{
+            channel: 'christmas',
+            orderRef,
+            items: items.map((line) => ({ comboId: line.comboId, qty: line.qty })),
+          }}
           onCancel={() => setPayfastOpen(false)}
-          orderRef={orderRef}
           returnPath={`/thanks?ref=${orderRef}`}
           cancelPath="/christmas"
         />

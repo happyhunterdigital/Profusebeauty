@@ -47,14 +47,17 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQty, on
   };
 
   if (isCheckoutOpen) {
-    const fulfillmentLine = fulfillment === 'delivery'
-      ? `Delivery (R${SHIPPING_FEE.toFixed(2)}) to: ${shippingName}, ${shippingPhone}, ${shippingAddress}`
-      : 'In-store Collection (Free)';
+    const activeAffiliateCode = getActiveReferralCode();
     return (
-      <PayfastCheckout 
-        amount={grandTotal} 
-        itemName={`Profusebeauty Order (${cartItems.length} items)`}
-        itemDescription={`Order containing ${cartItems.map(i => i.name).join(', ')}. Fulfillment: ${fulfillmentLine}`}
+      <PayfastCheckout
+        amount={grandTotal}
+        order={{
+          channel: 'store',
+          items: cartItems.map((item) => ({ productId: item.id, qty: item.qty })),
+          fulfillment: fulfillment ?? undefined,
+          promoCode: appliedPromo.trim() || undefined,
+          affiliateCode: activeAffiliateCode || undefined,
+        }}
         onCancel={() => setIsCheckoutOpen(false)}
         returnPath="/thanks"
         cancelPath="/cart"

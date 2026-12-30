@@ -53,6 +53,30 @@ export interface CartItem extends Product {
   qty: number;
 }
 
+export type OrderChannel = 'store' | 'christmas';
+export type OrderFulfillment = 'delivery' | 'collection';
+
+export interface StoreOrderDraftItem {
+  productId: string;
+  qty: number;
+}
+
+export interface ChristmasOrderDraftItem {
+  comboId: string;
+  qty: number;
+}
+
+export type OrderDraftItem = StoreOrderDraftItem | ChristmasOrderDraftItem;
+
+export interface OrderDraft {
+  channel: OrderChannel;
+  items: OrderDraftItem[];
+  fulfillment?: OrderFulfillment;
+  orderRef?: string;
+  promoCode?: string;
+  affiliateCode?: string;
+}
+
 export interface INCIIngredient {
   name: string;
   hazard: string;

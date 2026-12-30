@@ -30,7 +30,9 @@ Since you use Gmail (info@profusebeauty.co.za), you need an **App Password**:
 | **TLS Options** | (leave blank) |
 | **Enable events** | (unchecked) |
 
-## Step 3: Create Email Template in Firestore
+## Step 3: Email Template (optional)
+
+The server-side queue writes `message.subject`, `message.html` and `message.text` directly into each `/mail` document, so the `email_templates` document below is optional for the current flow. Keep it only if you later switch the callable to template mode.
 
 After installing the extension, create a document in `email_templates` collection:
 
@@ -45,25 +47,38 @@ After installing the extension, create a document in `email_templates` collectio
 }
 ```
 
-## Step 4: Update Your Form to Trigger Email
+## Step 4: Booking email queue (server-only `/mail`)
 
-When a booking is created, also create a document in the `mail` collection:
+The Firestore rules deny every client read and write on `/mail`:
+`allow read, write: if false;`. Only the Admin SDK (Cloud Functions) can queue
+emails. Never call `addDoc(collection(db, 'mail'), ...)` from the browser.
+
+When a booking is created, call the `queueBookingEmail` callable (region
+`us-central1`) with the booking kind and document ID:
 
 ```typescript
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { httpsCallable } from 'firebase/functions'
+import { functions } from './lib/firebase'
 
-// In your handleSubmit, after creating the booking:
-await addDoc(collection(db, 'mail'), {
-  to: formData.email,
-  template: {
-    name: 'booking_confirmation',
-    data: {
-      fullName: formData.fullName,
-      time: formData.time,
-      locationName: selectedLocation?.mall
-    }
-  }
+// After creating the booking document:
+const queueBookingEmail = httpsCallable(functions, 'queueBookingEmail')
+await queueBookingEmail({
+  kind: 'booking', // 'booking' for /bookings, 'shadeMatchingBooking' for /shadeMatchingBookings
+  bookingId: bookingRef.id,
 })
 ```
 
-The extension will automatically watch the `mail` collection and send emails when documents are added.
+The callable (`functions/src/bookingEmail.ts`):
+
+1. Validates `kind` and `bookingId`, then reads the stored booking from
+   `bookings` or `shadeMatchingBookings` with the Admin SDK.
+2. Builds the recipient, subject, HTML and text entirely from the stored booking
+   fields (HTML-escaped). A valid customer email is sent to the customer with a
+   BCC to `info@profusebeauty.co.za`; a missing or invalid email produces an
+   admin-only notification.
+3. Writes `/mail/booking-${kind}-${bookingId}` with `.create()`, so retries are
+   idempotent. A duplicate write returns `{ queued: true, duplicate: true }`.
+
+The Trigger Email extension still watches the `mail` collection and sends the
+documents it finds there. The client never supplies `to`, `subject`, `body`,
+`template`, `from` or `replyTo`.

@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { db } from '../lib/firebase'
+import { db, functions } from '../lib/firebase'
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { httpsCallable } from 'firebase/functions'
 
 // ── Social icon SVGs ────────────────────────────────────────────────────────
 const InstagramIcon = () => (
@@ -44,7 +45,6 @@ const SOCIAL_LINKS = [
 ]
 
 // ── Booking config ──────────────────────────────────────────────────────────
-const ADMIN_EMAIL = 'info@profusebeauty.co.za'
 const EVENT_DATE = '25 July 2026'
 const EVENT_DATE_ISO = '2026-07-25'
 
@@ -65,123 +65,6 @@ interface FormData {
   fullName: string
   phone: string
   email: string
-}
-
-// ── HTML email template ─────────────────────────────────────────────────────
-function buildEmailHtml(data: FormData, locationName: string, city: string): string {
-  return `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Booking Confirmation — Profuse Beauty</title>
-</head>
-<body style="margin:0;padding:0;background:#f9f5f0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f5f0;padding:40px 20px;">
-    <tr>
-      <td align="center">
-        <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);max-width:600px;width:100%;">
-
-          <!-- Header -->
-          <tr>
-            <td style="background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 100%);padding:40px 48px;text-align:center;">
-              <p style="margin:0 0 8px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#C9A96E;">Profuse Beauty</p>
-              <h1 style="margin:0;font-size:26px;font-weight:700;color:#ffffff;line-height:1.2;">Your Session is Confirmed ✨</h1>
-              <p style="margin:12px 0 0;font-size:14px;color:rgba(255,255,255,0.6);">Free HD Liquid Foundation Shade Matching</p>
-            </td>
-          </tr>
-
-          <!-- Body -->
-          <tr>
-            <td style="padding:40px 48px;">
-              <p style="margin:0 0 24px;font-size:16px;color:#333;line-height:1.6;">Hi <strong>${data.fullName}</strong>,</p>
-              <p style="margin:0 0 28px;font-size:15px;color:#555;line-height:1.7;">
-                We are so excited to welcome you to your personalised shade matching session! Below are your booking details. Please save this email for your records.
-              </p>
-
-              <!-- Booking Card -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="background:#faf7f2;border:1px solid #e8d9c0;border-radius:12px;overflow:hidden;margin-bottom:32px;">
-                <tr>
-                  <td style="padding:24px 28px;">
-                    <table width="100%" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td style="padding:8px 0;border-bottom:1px solid #f0e8d8;">
-                          <span style="font-size:12px;color:#999;display:block;margin-bottom:2px;">EVENT</span>
-                          <span style="font-size:15px;font-weight:600;color:#0a0a0a;">HD Liquid Foundation Shade Matching</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:8px 0;border-bottom:1px solid #f0e8d8;">
-                          <span style="font-size:12px;color:#999;display:block;margin-bottom:2px;">DATE &amp; TIME</span>
-                          <span style="font-size:15px;font-weight:600;color:#0a0a0a;">${EVENT_DATE} · ${data.time}</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:8px 0;border-bottom:1px solid #f0e8d8;">
-                          <span style="font-size:12px;color:#999;display:block;margin-bottom:2px;">LOCATION</span>
-                          <span style="font-size:15px;font-weight:600;color:#0a0a0a;">${locationName}</span>
-                          <span style="font-size:13px;color:#777;">${city}</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:8px 0;">
-                          <span style="font-size:12px;color:#999;display:block;margin-bottom:2px;">CONTACT</span>
-                          <span style="font-size:15px;font-weight:600;color:#0a0a0a;">${data.phone}</span>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-
-              <p style="margin:0 0 28px;font-size:14px;color:#777;line-height:1.7;">
-                Our beauty consultants will be ready for you. We recommend arriving 5 minutes early. No preparation needed — just come as you are!
-              </p>
-
-              <!-- CTA -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:32px;">
-                <tr>
-                  <td align="center">
-                    <a href="https://wa.me/27812355910?text=Hi%20Profuse%20Beauty%2C%20I%20have%20a%20question%20about%20my%20shade%20matching%20booking%20on%20${EVENT_DATE}."
-                      style="display:inline-block;background:#25D366;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:14px 32px;border-radius:50px;letter-spacing:0.5px;">
-                      💬 Message us on WhatsApp
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Social Row -->
-              <table width="100%" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td align="center" style="padding-top:24px;border-top:1px solid #f0e8d8;">
-                    <p style="margin:0 0 12px;font-size:12px;color:#aaa;letter-spacing:2px;text-transform:uppercase;">Follow Us</p>
-                    <a href="https://www.instagram.com/profusebeauty_rsa" style="margin:0 8px;color:#C9A96E;font-size:13px;text-decoration:none;">Instagram</a>
-                    <a href="https://www.tiktok.com/@profusebeauty" style="margin:0 8px;color:#C9A96E;font-size:13px;text-decoration:none;">TikTok</a>
-                    <a href="https://www.facebook.com/profusebeauty" style="margin:0 8px;color:#C9A96E;font-size:13px;text-decoration:none;">Facebook</a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Footer -->
-          <tr>
-            <td style="background:#0a0a0a;padding:24px 48px;text-align:center;">
-              <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.8;">
-                © 2026 Profuse Beauty · Proudly formulated for South African skin tones<br/>
-                Questions? <a href="mailto:info@profusebeauty.co.za" style="color:#C9A96E;text-decoration:none;">info@profusebeauty.co.za</a>
-              </p>
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-`
 }
 
 // ── Component ───────────────────────────────────────────────────────────────
@@ -219,8 +102,8 @@ export default function ShadeMatchForm() {
       const locationName = selectedLocation?.mall || ''
       const city = selectedLocation?.city || ''
 
-      // 1️⃣ Save booking to Firestore (now allowed by updated rules)
-      await addDoc(collection(db, 'bookings'), {
+      // 1️⃣ Save booking to Firestore
+      const bookingRef = await addDoc(collection(db, 'bookings'), {
         fullName: formData.fullName,
         phone: formData.phone,
         email: formData.email,
@@ -233,19 +116,9 @@ export default function ShadeMatchForm() {
         createdAt: serverTimestamp(),
       })
 
-      // 2️⃣ Queue confirmation email via Firebase "Trigger Email" extension
-      //    The extension watches the `mail` collection and sends on write.
-      //    `to` = customer, `bcc` = admin copy (clean inbox separation)
-      await addDoc(collection(db, 'mail'), {
-        to: [formData.email],
-        bcc: [ADMIN_EMAIL],
-        message: {
-          subject: `Booking Confirmed: Your Shade Matching Session — ${EVENT_DATE}`,
-          html: buildEmailHtml(formData, locationName, city),
-          text: `Hi ${formData.fullName}, your shade matching session at ${locationName} on ${EVENT_DATE} at ${formData.time} is confirmed! Questions? WhatsApp us: 081 235 5910`,
-        },
-        createdAt: serverTimestamp(),
-      })
+      // 2️⃣ Queue confirmation email server-side (clients cannot write to /mail)
+      const queueBookingEmail = httpsCallable(functions, 'queueBookingEmail')
+      await queueBookingEmail({ kind: 'booking', bookingId: bookingRef.id })
 
       setStep(4)
     } catch (error) {
