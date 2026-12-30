@@ -1,5 +1,6 @@
 // File: src/components/MobileBottomNav.tsx
 import React from 'react';
+import { TRY_ON_LIVE_ENABLED } from '../lib/features';
 
 interface MobileBottomNavProps {
   cartCount: number;

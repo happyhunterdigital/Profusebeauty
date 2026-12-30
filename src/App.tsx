@@ -19,7 +19,7 @@ import VideoLightboxModal from './components/VideoLightboxModal';
 import WorkshopModal from './components/WorkshopModal';
 import Testimonials from './components/Testimonials';
 import LipsCollection from './components/LipsCollection';
-import AdminDashboard from './components/AdminDashboard';
+import AdminApp from './components/admin/AdminApp';
 import UserDashboard from './components/UserDashboard';
 import BlogArchive from './components/BlogArchive';
 import BlogPostView from './components/BlogPostView';
@@ -28,7 +28,14 @@ import ChristmasLandingPage from './components/ChristmasLandingPage';
 import ThanksPage from './components/ThanksPage';
 import AffiliateRegister from './components/affiliate/AffiliateRegister';
 import AffiliateDashboard from './components/affiliate/AffiliateDashboard';
+import DynamicPage from './components/public/DynamicPage';
+import PopupRenderer from './components/public/PopupRenderer';
+import ComboShowcase from './components/public/ComboShowcase';
+import GiveawayBanner from './components/public/GiveawayBanner';
 import { captureAffiliateRefFromURL, getActiveReferralCode } from './lib/affiliateTracking';
+import { TRY_ON_LIVE_ENABLED } from './lib/features';
+import { useCollection } from './lib/cms/hooks';
+import type { BogoRule } from './lib/cms/types';
 import { collection, query, where, getDocs, addDoc } from 'firebase/firestore';
 import { db } from './lib/firebase';
 
@@ -128,8 +135,12 @@ export default function App() {
   const [thanksOrderRef] = useState<string | null>(
     () => new URLSearchParams(window.location.search).get('ref'),
   );
-  const [isAdminAuth, setIsAdminAuth] = useState<boolean>(false);
   const [isUserAuth, setIsUserAuth] = useState<boolean>(true); // Mock user logged in
+  // Public visitors may only read active rules (see firestore.rules), so the
+  // query itself must filter on status rather than relying on client filtering.
+  const { items: bogoRules } = useCollection<BogoRule>('bogo_rules', undefined, 'desc', [
+    { field: 'status', op: '==', value: 'active' },
+  ]);
 
   useEffect(() => {
     try {
@@ -226,36 +237,14 @@ export default function App() {
   }, []);
 
   if (isAdminPath) {
-    if (!isAdminAuth) {
-      return (
-        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4">
-          <div className="bg-white p-8 rounded-2xl max-w-sm w-full text-center space-y-6">
-            <h2 className="text-2xl font-black">Admin Access</h2>
-            <p className="text-sm text-zinc-500">Please authenticate to access the portal.</p>
-            <button 
-              onClick={() => setIsAdminAuth(true)}
-              className="w-full bg-[#d4af37] text-black font-bold py-3 rounded-xl hover:bg-[#b8960f] transition-colors"
-            >
-              Mock Login (Dev)
-            </button>
-            <button 
-              onClick={() => {
-                setCurrentPath('/');
-                window.history.pushState({}, '', '/');
-              }}
-              className="w-full bg-zinc-100 text-zinc-600 font-bold py-3 rounded-xl hover:bg-zinc-200 transition-colors mt-2"
-            >
-              Return to Store
-            </button>
-          </div>
-        </div>
-      );
-    }
-    return <AdminDashboard onLogout={() => {
-      setIsAdminAuth(false);
-      setCurrentPath('/');
-      window.history.pushState({}, '', '/');
-    }} />;
+    return (
+      <AdminApp
+        onExit={() => {
+          setCurrentPath('/');
+          window.history.pushState({}, '', '/');
+        }}
+      />
+    );
   }
 
   if (isProfilePath) {
@@ -346,9 +335,25 @@ export default function App() {
     return (
       <>
         <PromoLandingPage currentPath={currentPath} onAddToCart={handleAddToCart} />
-        <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cart} onUpdateQty={handleUpdateQty} onRemoveItem={handleRemoveItem} />
+        <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cart} onUpdateQty={handleUpdateQty} onRemoveItem={handleRemoveItem} bogoRules={bogoRules} />
       </>
     );
+  }
+
+  // CMS-owned routes: anything not claimed by the storefront renders from the
+  // `pages` collection. Unknown slugs show a tasteful 404 inside DynamicPage.
+  const normalizedPath = currentPath.replace(/\/$/, '') || '/';
+  const reservedPaths = [
+    '/', '/shop', '/cart', '/checkout', '/lip', '/profile', '/admin',
+    '/christmas', '/thanks', '/affiliate', '/blog',
+  ];
+  const isReserved =
+    reservedPaths.includes(normalizedPath) ||
+    normalizedPath.startsWith('/blog/') ||
+    normalizedPath.startsWith('/promo/') ||
+    normalizedPath.startsWith('/affiliate/');
+  if (!isReserved) {
+    return <DynamicPage slug={normalizedPath.replace(/^\//, '')} />;
   }
 
   return (
@@ -400,6 +405,8 @@ export default function App() {
           <>
             <Hero isDarkMode={isDarkMode} />
             <SalesSection isDarkMode={isDarkMode} onAddToCart={handleAddToCart} />
+            <ComboShowcase isDarkMode={isDarkMode} onAddToCart={handleAddToCart} />
+            <GiveawayBanner isDarkMode={isDarkMode} />
             <BeforeAfterReveal isDarkMode={isDarkMode} />
             <BentoGrid 
               isDarkMode={isDarkMode}
@@ -418,7 +425,8 @@ export default function App() {
       <Footer isDarkMode={isDarkMode} />
       <MobileBottomNav cartCount={cart.reduce((sum, i) => sum + i.qty, 0)} onCartOpen={() => setIsCartOpen(true)} onShopOpen={() => handleNavigateShop(undefined)} />
       
-      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cart} onUpdateQty={handleUpdateQty} onRemoveItem={handleRemoveItem} />
+      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cart} onUpdateQty={handleUpdateQty} onRemoveItem={handleRemoveItem} bogoRules={bogoRules} />
+      <PopupRenderer />
 
       {/* Persistent floating chatbot launcher — visible on every page, not just
           the one homepage tile it was previously buried inside. */}

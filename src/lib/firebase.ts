@@ -3,6 +3,8 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app'
 import { getFirestore, connectFirestoreEmulator, type Firestore } from 'firebase/firestore'
 import { getFunctions, connectFunctionsEmulator, type Functions } from 'firebase/functions'
+import { getAuth, connectAuthEmulator, type Auth } from 'firebase/auth'
+import { getStorage, connectStorageEmulator, type FirebaseStorage } from 'firebase/storage'
 
 const requiredEnvVars = [
   'VITE_FIREBASE_API_KEY',
@@ -45,6 +47,8 @@ console.log(
 let app: FirebaseApp
 let db: Firestore
 let functions: Functions
+let auth: Auth
+let storage: FirebaseStorage
 
 try {
   if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
@@ -63,10 +67,16 @@ try {
   functions = getFunctions(app)
   console.log('[Firebase Debug] ✅ Functions instance created')
 
+  auth = getAuth(app)
+  storage = getStorage(app)
+  console.log('[Firebase Debug] ✅ Auth and Storage instances created')
+
   // Optional: connect to emulators in development
   if (import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true') {
     connectFirestoreEmulator(db, 'localhost', 8080)
     connectFunctionsEmulator(functions, 'localhost', 5001)
+    connectAuthEmulator(auth, 'http://localhost:9099')
+    connectStorageEmulator(storage, 'localhost', 9199)
     console.log('[Firebase Debug] 🔧 Connected to Firebase emulators')
   }
 } catch (err) {
@@ -75,5 +85,5 @@ try {
   throw err
 }
 
-export { db, functions }
+export { db, functions, auth, storage }
 export default app

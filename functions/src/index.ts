@@ -18,6 +18,9 @@ export { beautyChat } from "./chatEndpoint";
 // Server-only booking email queue (clients cannot write to /mail)
 export { queueBookingEmail } from "./bookingEmail";
 
+// Headless CMS endpoints: Google reviews sync, Merchant feed, popup analytics.
+export { syncGoogleReviews, googleMerchantFeed, recordPopupEvent } from "./cms";
+
 const PAYFAST_LIVE_URL = "https://www.payfast.co.za/eng/process";
 const PAYFAST_SANDBOX_URL = "https://sandbox.payfast.co.za/eng/process";
 

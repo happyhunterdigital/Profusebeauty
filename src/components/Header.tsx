@@ -1,5 +1,6 @@
 // File: src/components/Header.tsx
 import React, { useState } from 'react';
+import { TRY_ON_LIVE_ENABLED } from '../lib/features';
 
 interface HeaderProps {
   isDarkMode: boolean;
